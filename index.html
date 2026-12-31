@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صِلة | من قلبك مباشرة لأهلك في غزة</title>
+
+  <!-- خط عربي حديث وواضح مع خط Inter للأرقام واللاتينية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- تحميل Tailwind CSS وإعداد الخطوط والألوان والوضع الداكن -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans Arabic"', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['Inter', '"IBM Plex Sans Arabic"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            olive: {
+              50: '#f2f7f4',
+              100: '#e0ede6',
+              200: '#c2dbcf',
+              500: '#2d7a5e',
+              600: '#1f644b',
+              700: '#18503c',
+              800: '#144031',
+              900: '#103428',
+            },
+            warm: {
+              50: '#fcfbf8',
+              100: '#f6f2ea',
+              200: '#ebe3d3',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    h1, h2 { text-wrap: balance; }
+    @media (max-width: 639px) {
+      input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { font-size: 16px !important; } /* يمنع تكبير الشاشة في آيفون */
+      #view-admin table, #view-admin tbody, #view-admin tr, #view-admin td { display: block; width: 100%; }
+      #view-admin thead { display: none; }
+      #view-admin tr { padding: 12px 0; }
+      #view-admin td { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 5px 16px; white-space: normal; }
+      #view-admin td::before { content: attr(data-label); font: 600 12px inherit; font-size: 12px; color: #78716c; flex-shrink: 0; }
+      #view-admin td > div { flex-wrap: wrap; justify-content: flex-end; }
+    }
+  </style>
+</head>
+<body class="bg-warm-50 text-stone-800 dark:bg-stone-950 dark:text-stone-100 font-sans antialiased overflow-x-hidden selection:bg-emerald-200 selection:text-emerald-900">
+
+  <!-- ==================== الشريط العلوي (Navbar) ==================== -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-stone-900/90 backdrop-blur-md border-b border-stone-200/80 dark:border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- الشعار -->
+      <button onclick="switchView('shop')" class="flex items-center gap-2.5 text-start group focus:outline-none">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-olive-600 to-emerald-800 flex items-center justify-center shadow-md shadow-emerald-900/15 group-hover:scale-105 transition-transform">
+          <!-- شعار أيقونة صلة (غصن زيتون وقلب داخل صندوق هدية) -->
+          <svg class="w-6 h-6 text-amber-200" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 12v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8m16 0H4m16 0l-1.5-5h-13L4 12m8-5v15m0-15C10.5 4.2 8 3 6.5 4.5S8 7 12 7zm0 0c1.5-2.8 4-4 5.5-2.5S16 7 12 7z"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-lg sm:text-xl text-olive-900 dark:text-emerald-300 tracking-tight">صِلة <span class="text-xs font-medium text-amber-600 dark:text-amber-400 align-middle">Silah</span></div>
+          <div class="text-[11px] sm:text-xs text-stone-500 dark:text-stone-400 hidden sm:block">منك إلى أهلك في غزة</div>
+        </div>
+      </button>
+
+      <!-- روابط التنقل لسطح المكتب -->
+      <nav class="hidden lg:flex items-center gap-1.5 bg-stone-100/90 dark:bg-stone-800/80 p-1.5 rounded-2xl" aria-label="التنقل الرئيسي">
+        <button data-nav="shop" onclick="switchView('shop')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all">المتجر والطرود</button>
+        <button data-nav="track" onclick="switchView('track')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all">تتبع طلبي</button>
+        <button data-nav="transparency" onclick="switchView('transparency')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all">شفافية الوكالة</button>
+      </nav>
+
+      <!-- أدوات الرأس: العملة + المظهر + السلة -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- مبدل عملة العرض -->
+        <button id="currency-toggle" onclick="toggleCurrency()" title="تبديل عملة العرض" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 hover:bg-stone-50 dark:hover:bg-stone-700 text-xs sm:text-sm font-semibold transition-colors min-h-[40px]">
+          <span id="currency-label">USD $</span>
+        </button>
+
+        <!-- مبدل الوضع الفاتح / الداكن -->
+        <button onclick="toggleTheme()" aria-label="تبديل المظهر" class="p-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 hover:bg-stone-50 dark:hover:bg-stone-700 transition-colors min-h-[40px] min-w-[40px] flex items-center justify-center">
+          <svg class="w-5 h-5 text-amber-500 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg class="w-5 h-5 text-stone-600 dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.336 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+
+        <!-- زر السلة -->
+        <button onclick="openCartDrawer()" class="relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl bg-olive-700 hover:bg-olive-800 text-white font-semibold text-sm shadow-sm shadow-emerald-900/20 transition-all min-h-[40px]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+          <span class="hidden sm:inline">السلة</span>
+          <span id="cart-badge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-amber-400 text-stone-900 text-xs font-bold flex items-center justify-center font-mono">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== المحتوى الرئيسي (SPA Views) ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28 lg:pb-16">
+
+    <!-- ================================================================ -->
+    <!--                      1. واجهة المتجر والطرود                       -->
+    <!-- ================================================================ -->
+    <section id="view-shop" class="spa-view space-y-12">
+
+      <div class="text-center max-w-2xl mx-auto pt-4 sm:pt-10 space-y-4">
+        <h1 class="text-2xl sm:text-4xl font-bold leading-relaxed text-olive-900 dark:text-emerald-200">طرد هدية يصل لباب أهلك في غزة</h1>
+        <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-loose">اختر الطرد واكتب رسالتك، ونحن نشتريه وكيلاً عنك ونوصله. كل بند في الفاتورة واضح.</p>
+        <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-stone-500 dark:text-stone-400">
+          <span>✓ أجر خدمة ثابت ومعلن</span><span>✓ فرق السعر يبقى حقك</span><span>✓ بدون تصوير الأهل</span>
+        </div>
+      </div>
+
+      <!-- ==================== قسم الكتالوج والفلاتر ==================== -->
+      <div id="catalog-section" class="space-y-6 scroll-mt-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 dark:text-white">اختر الطرد المناسب لأهلك</h2>
+            <p class="text-sm text-stone-500 dark:text-stone-400 mt-1">
+              السعر تقديري للبضاعة، ويضاف التوصيل وأجر الوكالة في السلة.
+            </p>
+          </div>
+
+          <!-- اختيار منطقة التوصيل داخل غزة لتقدير أجر المندوب -->
+          <div class="flex flex-wrap items-center gap-2 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-2 rounded-2xl shadow-sm">
+            <label for="region-select" class="text-xs font-semibold text-stone-500 dark:text-stone-400 px-2 flex items-center gap-1">
+              <svg class="w-4 h-4 text-olive-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              منطقة الأهل:
+            </label>
+            <select id="region-select" onchange="changeRegion(this.value)" class="rounded-xl bg-stone-100 dark:bg-stone-800 text-sm font-semibold px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-olive-500">
+              <!-- تُعبأ ديناميكياً بالجافاسكربت -->
+            </select>
+            <span id="region-fee-badge" class="text-xs font-medium px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300"></span>
+          </div>
+        </div>
+
+        <!-- شريط البحث والتصنيفات -->
+        <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+          <div id="category-pills" class="flex items-center gap-2 overflow-x-auto pb-1">
+            <!-- تُعبأ ديناميكياً -->
+          </div>
+          <div class="relative w-full lg:w-72 shrink-0">
+            <svg class="w-4 h-4 text-stone-400 absolute top-1/2 -translate-y-1/2 start-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input id="search-input" type="text" oninput="renderProducts()" placeholder="ابحث عن دقيق، حليب، سلة..." class="w-full ps-10 pe-4 py-2.5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-sm focus:outline-none focus:ring-2 focus:ring-olive-500" />
+          </div>
+        </div>
+
+        <!-- تنبيه سعر الصرف الإرشادي -->
+        <div id="fx-notice-bar" class="hidden rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60 px-4 py-2.5 text-xs text-amber-800 dark:text-amber-200 flex items-center gap-2">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>يتم العرض بالشيكل بسعر إرشادي تقريبي (<strong class="font-mono">1$ ≈ 3.33₪</strong>). طبقاً لضابط الصرف الشرعي، يُحتسب الرصيد بالدولار ولا يُصرف للشيكل إلا بسعر البنك الفعلي وقت الشراء داخل غزة.</span>
+        </div>
+
+        <!-- شبكة الطرود -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          <!-- تُرسم البطاقات عبر JS -->
+        </div>
+
+        <!-- خدمة "اطلب ما تحتاجه" -->
+        <div class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-amber-200/70 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200">خدمة خاصة</span>
+            <h3 class="text-xl sm:text-2xl font-bold">هل يحتاج أهلك صنفاً محدداً غير موجود في القائمة؟</h3>
+            <p class="text-sm text-stone-600 dark:text-stone-300">
+              أرسل لنا قائمة احتياجات خاصة (نوع حليب أطفال محدد، مستلزمات كبار سن، أو أغراض معيشية)، وسنتحقق من توفرها وسعرها الحقيقي في السوق قبل تأكيد الدفع.
+            </p>
+          </div>
+          <button onclick="openCustomRequestModal()" class="shrink-0 px-6 py-3 rounded-2xl bg-olive-700 hover:bg-olive-800 text-white font-bold text-sm shadow-md transition-all">
+            أرسل طلباً خاصاً
+          </button>
+        </div>
+      </div>
+
+      <div class="border-t border-stone-200 dark:border-stone-800 pt-10">
+        <h2 class="text-lg font-bold text-center mb-6">كيف يصل طردك؟</h2>
+        <ol class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center text-sm">
+          <li><b class="block font-mono text-olive-600 text-xl mb-1">1</b>تختار وتكتب إهداءك</li>
+          <li><b class="block font-mono text-olive-600 text-xl mb-1">2</b>توافق على التوكيل وتدفع</li>
+          <li><b class="block font-mono text-olive-600 text-xl mb-1">3</b>نتحقق من السعر ونشتري</li>
+          <li><b class="block font-mono text-olive-600 text-xl mb-1">4</b>نسلّم ونرسل لك البيان</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!--                     2. واجهة تتبع الطلبات                          -->
+    <!-- ================================================================ -->
+    <section id="view-track" class="spa-view hidden space-y-6">
+      <div class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-6 sm:p-8 shadow-sm">
+        <div class="max-w-2xl space-y-2">
+          <h1 class="text-2xl sm:text-3xl font-bold">تتبع طلبك</h1>
+          <p class="text-sm text-stone-500 dark:text-stone-400">
+            أدخل رمز الطلب، أو اختر طلباً تجريبياً.
+          </p>
+        </div>
+
+        <form onsubmit="handleTrackSearch(event)" class="mt-5 flex flex-col sm:flex-row gap-3 max-w-2xl">
+          <input id="track-input" type="text" placeholder="مثال: SLH-2041" dir="ltr" class="flex-1 text-center sm:text-start px-4 py-3 rounded-2xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 font-mono font-semibold uppercase focus:outline-none focus:ring-2 focus:ring-olive-500" />
+          <button type="submit" class="px-6 py-3 rounded-2xl bg-olive-700 hover:bg-olive-800 text-white font-bold text-sm transition-colors">
+            عرض التفاصيل
+          </button>
+        </form>
+
+        <!-- أزرار سريعة للطلبات التجريبية -->
+        <div id="demo-order-chips" class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+          <!-- تُعبأ عبر JS -->
+        </div>
+      </div>
+
+      <!-- نتيجة التتبع -->
+      <div id="track-result-container">
+        <!-- تُرسم عبر JS -->
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!--                 3. واجهة شفافية الوكالة والحاسبة                  -->
+    <!-- ================================================================ -->
+    <section id="view-transparency" class="spa-view hidden space-y-8">
+      <div class="text-center max-w-3xl mx-auto pt-4">
+        <div class="space-y-3">
+          <span class="hidden">ميثاق الأمانة والشفافية</span>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold">كيف يعمل نموذج «الوكالة بأجر» في صِلة؟</h1>
+          <p class="text-stone-600 dark:text-stone-300 text-sm sm:text-base leading-loose">
+            على عكس المتاجر التقليدية التي تضع هامشاً مخفياً داخل سعر البضاعة، صِلة تعمل كوكيل أمين عنك: نستخدم <strong>شرائح أجر ثابتة (Tiered Flat Fee)</strong> بحيث لا يزيد ربح المنصة إذا ارتفعت أسعار الطعام في السوق لا قدّر الله!
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- الحاسبة التفاعلية للفاتورة -->
+        <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-6 sm:p-8 shadow-sm space-y-6">
+          <div>
+            <h2 class="text-xl font-bold">حاسبة الفاتورة الشفافة (جرّب بنفسك)</h2>
+            <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">عدّل قيمة البضاعة أو قناة الدفع لتشاهد المعادلة الدقيقة لرسوم الوكالة ومعالجة الدفع</p>
+          </div>
+
+          <div class="space-y-5">
+            <div>
+              <div class="flex justify-between text-sm font-semibold mb-2">
+                <span>تكلفة البضاعة التقديرية من المورد (<span class="font-mono">C_est</span>)</span>
+                <span id="calc-goods-display" class="font-mono text-olive-700 dark:text-emerald-300">$55.00</span>
+              </div>
+              <input id="calc-goods-slider" type="range" min="15" max="200" step="5" value="55" oninput="updateCalculator()" class="w-full accent-olive-700 h-2 bg-stone-200 dark:bg-stone-700 rounded-lg cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-stone-400 font-mono mt-1">
+                <span>$15</span><span>$60 (شريحة 1)</span><span>$120 (شريحة 2)</span><span>$200</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 dark:text-stone-300 mb-1.5">منطقة التوصيل</label>
+                <select id="calc-region" onchange="updateCalculator()" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-olive-500"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-stone-600 dark:text-stone-300 mb-1.5">نوع التغليف والبطاقة</label>
+                <select id="calc-pack" onchange="updateCalculator()" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-olive-500">
+                  <option value="2">تغليف قياسي مرتب + بطاقة ($2.00)</option>
+                  <option value="4">صندوق هدية فاخر وشريطة إهداء ($4.00)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-stone-600 dark:text-stone-300 mb-1.5">قناة الدفع</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <label class="flex items-center gap-2.5 p-3 rounded-2xl border border-stone-200 dark:border-stone-700 cursor-pointer has-[:checked]:border-olive-600 has-[:checked]:bg-emerald-50/70 dark:has-[:checked]:bg-emerald-950/30 transition-colors">
+                  <input type="radio" name="calc-rail" value="LOCAL" checked onchange="updateCalculator()" class="accent-olive-700" />
+                  <div class="text-xs">
+                    <div class="font-bold">بنكي / iBURAQ / PalPay</div>
+                    <div class="text-stone-500 dark:text-stone-400">رسوم بوابة: $0.00</div>
+                  </div>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-2xl border border-stone-200 dark:border-stone-700 cursor-pointer has-[:checked]:border-olive-600 has-[:checked]:bg-emerald-50/70 dark:has-[:checked]:bg-emerald-950/30 transition-colors">
+                  <input type="radio" name="calc-rail" value="CARD" onchange="updateCalculator()" class="accent-olive-700" />
+                  <div class="text-xs">
+                    <div class="font-bold">بطاقة عالمية / Apple Pay</div>
+                    <div class="text-stone-500 dark:text-stone-400">رسوم فعلية: 2.9% + $0.30</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- مخرجات الفاتورة -->
+            <div id="calc-output" class="rounded-2xl bg-warm-100/80 dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 p-5 space-y-2.5 text-sm">
+              <!-- تُحدّث عبر JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- جدول الشرائح وتنبيه التحكيم الشرعي -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-6 shadow-sm space-y-4">
+            <h3 class="font-bold text-lg">جدول شرائح أجر الوكالة الثابت</h3>
+            <div class="space-y-2.5 text-sm">
+              <div class="flex items-center justify-between p-3 rounded-2xl bg-stone-50 dark:bg-stone-800">
+                <span>طلبات حتى <span class="font-mono font-semibold">$60</span></span>
+                <span class="font-mono font-bold text-olive-700 dark:text-emerald-300">$4.00 ثابت</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-2xl bg-stone-50 dark:bg-stone-800">
+                <span>من <span class="font-mono font-semibold">$60.01</span> إلى <span class="font-mono font-semibold">$120</span></span>
+                <span class="font-mono font-bold text-olive-700 dark:text-emerald-300">$7.00 ثابت</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-2xl bg-stone-50 dark:bg-stone-800">
+                <span>أكثر من <span class="font-mono font-semibold">$120</span> (سقف أعلى)</span>
+                <span class="font-mono font-bold text-olive-700 dark:text-emerald-300">$10.00 ثابت</span>
+              </div>
+            </div>
+            <p class="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+              هذا الأجر مقابل إدارة الطلب، التنسيق مع الموردين المعتمدين، متابعة التوصيل، التوثيق المحاسبي، وحفظ أمانة أموال العملاء.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 p-6 space-y-2.5">
+            <div class="flex items-center gap-2 font-bold text-amber-900 dark:text-amber-200 text-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+              تنويه مهم قبل الإطلاق الرسمي
+            </div>
+            <p class="text-xs text-amber-800/95 dark:text-amber-200/90 leading-relaxed">
+              هذا النموذج يطبق القواعد العامة لفقه المعاملات المالية. يُوصى بعرض صياغة التوكيل وآلية الصرف والتسوية الخارجية النهائية على شيخ ثقة أو هيئة فتوى معتمدة، والتأكد من الامتثال البنكي والقانوني لبوابات الدفع.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- أسئلة شائعة -->
+      <div class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-6 sm:p-8 shadow-sm space-y-4">
+        <h2 class="text-xl font-bold">أسئلة يطرحها المغتربون كثيراً</h2>
+        <div id="faq-container" class="divide-y divide-stone-200 dark:divide-stone-800">
+          <!-- تُعبأ عبر JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!--          4. لوحة الإدارة والأمانات والمقاصة (للمبرمج)             -->
+    <!-- ================================================================ -->
+    <section id="view-admin" class="spa-view hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 mb-1.5">معاينة لوحة التحكم المحاسبية</div>
+          <h1 class="text-2xl sm:text-3xl font-bold">إدارة الأمانات والتسويات المجمعة</h1>
+          <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1">
+            فصل كامل بين <strong>أموال الموكلين (الأمانات)</strong> و<strong>أجر الوكالة الصافي المستحق للمنصة</strong>، مع إدارة قنوات الدفع ديناميكياً (Multi-Rail).
+          </p>
+        </div>
+        <button onclick="openNewBatchModal()" class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-olive-700 hover:bg-olive-800 text-white font-bold text-sm shadow-sm transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          إنشاء دفعة تسوية (Batch)
+        </button>
+      </div>
+
+      <!-- مؤشرات الأداء الرئيسية (KPIs) -->
+      <div id="admin-kpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- تُعبأ عبر JS -->
+      </div>
+
+      <!-- التحكم الحي في قنوات الدفع (Payment Strategy Pattern) -->
+      <div class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-bold text-lg">قنوات الدفع المفعلة في صفحة Checkout</h2>
+            <p class="text-xs text-stone-500 dark:text-stone-400">عطّل أو فعّل أي قناة لحظياً هنا وستختفي أو تظهر مباشرة للمشتري في شاشة الدفع.</p>
+          </div>
+        </div>
+        <div id="admin-rails-container" class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <!-- تُعبأ عبر JS -->
+        </div>
+      </div>
+
+      <!-- جدول الطلبات -->
+      <div class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-sm overflow-hidden">
+        <div class="p-5 sm:p-6 border-b border-stone-200 dark:border-stone-800 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-bold text-lg">دفتر الطلبات وتوثيق فواتير الموردين</h2>
+            <p class="text-xs text-stone-500 dark:text-stone-400">اضغط «إدخال فاتورة الشراء» لمحاكاة تسجيل التكلفة الفعلية وحساب الفائض للعميل تلقائياً.</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-start">
+            <thead class="bg-stone-50 dark:bg-stone-800/70 text-stone-500 dark:text-stone-400 text-xs">
+              <tr>
+                <th class="py-3.5 px-4 text-start font-semibold">الرمز</th>
+                <th class="py-3.5 px-4 text-start font-semibold">المرسل / المنطقة</th>
+                <th class="py-3.5 px-4 text-start font-semibold">الحالة</th>
+                <th class="py-3.5 px-4 text-start font-semibold">التقديري (C_est)</th>
+                <th class="py-3.5 px-4 text-start font-semibold">الفعلي (C_actual)</th>
+                <th class="py-3.5 px-4 text-start font-semibold">أجر الوكالة</th>
+                <th class="py-3.5 px-4 text-start font-semibold">الفائض (Δ)</th>
+                <th class="py-3.5 px-4 text-start font-semibold">إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-tbody" class="divide-y divide-stone-100 dark:divide-stone-800">
+              <!-- تُعبأ عبر JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- جدول التسويات المجمعة settlement_batches -->
+      <div class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-sm overflow-hidden">
+        <div class="p-5 sm:p-6 border-b border-stone-200 dark:border-stone-800">
+          <h2 class="font-bold text-lg">دفعات التسوية والمقاصة للموردين (<span class="font-mono text-sm text-olive-700 dark:text-emerald-300">settlement_batches</span>)</h2>
+          <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">تجميع الطلبات في دفعات يقلص نسبة الرسوم الثابتة ويُلغي الحاجة للسيولة الكاش تماماً.</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-start">
+            <thead class="bg-stone-50 dark:bg-stone-800/70 text-stone-500 dark:text-stone-400 text-xs">
+              <tr>
+                <th class="py-3.5 px-4 text-start font-semibold">رقم الدفعة</th>
+                <th class="py-3.5 px-4 text-start font-semibold">المورد</th>
+                <th class="py-3.5 px-4 text-start font-semibold">قناة التسوية</th>
+                <th class="py-3.5 px-4 text-start font-semibold">إجمالي الدفعة</th>
+                <th class="py-3.5 px-4 text-start font-semibold">الرسوم الفعلية (%)</th>
+                <th class="py-3.5 px-4 text-start font-semibold">سعر الصرف</th>
+                <th class="py-3.5 px-4 text-start font-semibold">الحالة</th>
+              </tr>
+            </thead>
+            <tbody id="admin-batches-tbody" class="divide-y divide-stone-100 dark:divide-stone-800">
+              <!-- تُعبأ عبر JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== تذييل الصفحة ==================== -->
+  <footer class="border-t border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 py-8 px-4 mb-16 lg:mb-0">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-stone-500 dark:text-stone-400">
+      <div class="space-y-1">
+        <div class="font-bold text-sm text-olive-900 dark:text-emerald-300">منصة صِلة — نموذج أولي تفاعلي (Frontend Prototype)</div>
+        <p>جميع البيانات والأسماء والحسابات البنكية الظاهرة هي بيانات تجريبية للعرض والتجربة فقط.</p>
+      </div>
+      <div class="flex flex-wrap gap-4 font-medium">
+        <button onclick="switchView('shop')" class="hover:text-olive-700 dark:hover:text-emerald-300">المتجر</button>
+        <button onclick="switchView('track')" class="hover:text-olive-700 dark:hover:text-emerald-300">تتبع طلب</button>
+        <button onclick="switchView('transparency')" class="hover:text-olive-700 dark:hover:text-emerald-300">ميثاق الوكالة</button>
+        <button onclick="switchView('admin')" class="hover:text-olive-700 dark:hover:text-emerald-300">لوحة الإدارة (للمبرمج)</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== شريط تنقل سفلي للجوال ==================== -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-stone-900/95 backdrop-blur-md border-t border-stone-200 dark:border-stone-800 px-2 py-1.5 flex items-center justify-around" aria-label="تنقل الجوال">
+    <button data-mnav="shop" onclick="switchView('shop')" class="mnav-btn flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-xl text-[11px] font-semibold">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      <span>المتجر</span>
+    </button>
+    <button data-mnav="track" onclick="switchView('track')" class="mnav-btn flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-xl text-[11px] font-semibold">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+      <span>تتبع</span>
+    </button>
+    <button data-mnav="transparency" onclick="switchView('transparency')" class="mnav-btn flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-xl text-[11px] font-semibold">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      <span>الشفافية</span>
+    </button>
+  </nav>
+
+  <!-- ================================================================== -->
+  <!--                     النوافذ المنبثقة والأدراج                       -->
+  <!-- ================================================================== -->
+
+  <!-- درج السلة الجانبي -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeCartDrawer()" class="absolute inset-0 bg-stone-950/50 backdrop-blur-xs transition-opacity"></div>
+    <aside class="absolute inset-y-0 start-0 w-full max-w-md bg-white dark:bg-stone-900 shadow-2xl flex flex-col">
+      <div class="p-5 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between">
+        <div>
+          <h2 class="font-bold text-lg">سلة الطرود</h2>
+          <p class="text-xs text-stone-500 dark:text-stone-400">كل البنود موضحة بشفافية الوكالة</p>
+        </div>
+        <button onclick="closeCartDrawer()" aria-label="إغلاق السلة" class="p-2 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
+        <!-- العناصر عبر JS -->
+      </div>
+
+      <div id="cart-footer" class="p-5 border-t border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-900/90 space-y-4">
+        <!-- الملخص وزر إتمام الطلب عبر JS -->
+      </div>
+    </aside>
+  </div>
+
+  <!-- نافذة تفاصيل الطرد (منع الغرر والجهالة) -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeModal('product-modal')" class="absolute inset-0 bg-stone-950/60 backdrop-blur-xs"></div>
+    <div id="product-modal-body" class="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-stone-900 shadow-2xl border border-stone-200 dark:border-stone-800">
+      <!-- محتوى عبر JS -->
+    </div>
+  </div>
+
+  <!-- نافذة إتمام الطلب من 3 خطوات (Checkout) -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4">
+    <div onclick="closeModal('checkout-modal')" class="absolute inset-0 bg-stone-950/60 backdrop-blur-xs"></div>
+    <div class="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white dark:bg-stone-900 shadow-2xl border border-stone-200 dark:border-stone-800">
+      <div class="sticky top-0 z-10 bg-white/95 dark:bg-stone-900/95 backdrop-blur-md p-5 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between">
+        <div>
+          <h2 class="font-bold text-lg sm:text-xl">إتمام الطلب وتوثيق الوكالة</h2>
+          <p id="checkout-step-subtitle" class="text-xs text-stone-500 dark:text-stone-400">الخطوة 1 من 3: بيانات المستلم وبطاقة الإهداء</p>
+        </div>
+        <button onclick="closeModal('checkout-modal')" aria-label="إغلاق" class="p-2 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- مؤشر الخطوات -->
+      <div class="px-5 pt-4">
+        <div class="grid grid-cols-3 gap-2 text-xs font-semibold">
+          <div id="step-pill-1" class="text-center py-2 rounded-xl">1. المستلم والإهداء</div>
+          <div id="step-pill-2" class="text-center py-2 rounded-xl">2. قناة الدفع</div>
+          <div id="step-pill-3" class="text-center py-2 rounded-xl">3. الفاتورة والتوكيل</div>
+        </div>
+      </div>
+
+      <div id="checkout-body" class="p-5 sm:p-6">
+        <!-- محتوى الخطوات عبر JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة نجاح الطلب -->
+  <div id="order-success-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeModal('order-success-modal')" class="absolute inset-0 bg-stone-950/60 backdrop-blur-xs"></div>
+    <div id="order-success-body" class="relative w-full max-w-md rounded-2xl bg-white dark:bg-stone-900 shadow-2xl border border-stone-200 dark:border-stone-800 p-6 sm:p-8 text-center space-y-4">
+      <!-- عبر JS -->
+    </div>
+  </div>
+
+  <!-- نافذة الطلب الخاص (اطلب ما تحتاجه) -->
+  <div id="custom-request-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeModal('custom-request-modal')" class="absolute inset-0 bg-stone-950/60 backdrop-blur-xs"></div>
+    <div class="relative w-full max-w-lg rounded-2xl bg-white dark:bg-stone-900 shadow-2xl border border-stone-200 dark:border-stone-800 p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-lg">خدمة «اطلب ما تحتاجه»</h3>
+        <button onclick="closeModal('custom-request-modal')" class="p-2 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="text-xs text-stone-500 dark:text-stone-400">
+        اكتب لنا الاحتياجات المطلوبة (مثلاً نوع حليب محدد أو دواء متوفر بصيدلية)، وسنرد عليك بالتكلفة الفعلية من المورد قبل دفع أي مبلغ.
+      </p>
+      <form onsubmit="submitCustomRequest(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">اسمك وتواصلك (واتساب أو بريد)</label>
+          <input required type="text" placeholder="أحمد محمود — +90..." class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm focus:outline-none focus:ring-2 focus:ring-olive-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">منطقة الأهل</label>
+          <select id="custom-region-select" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">تفاصيل الطلب الخاص</label>
+          <textarea required rows="3" placeholder="مثال: علبتان حليب أطفال نمرة 2 + عبوة فيتامين د..." class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm focus:outline-none focus:ring-2 focus:ring-olive-500"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-olive-700 hover:bg-olive-800 text-white font-bold text-sm transition-colors">
+          إرسال للاستعلام عن التوفر والسعر
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة إدخال فاتورة الشراء الفعلية (لوحة الإدارة) -->
+  <div id="invoice-entry-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeModal('invoice-entry-modal')" class="absolute inset-0 bg-stone-950/60 backdrop-blur-xs"></div>
+    <div id="invoice-entry-body" class="relative w-full max-w-md rounded-2xl bg-white dark:bg-stone-900 shadow-2xl border border-stone-200 dark:border-stone-800 p-6 space-y-4">
+      <!-- عبر JS -->
+    </div>
+  </div>
+
+  <!-- نافذة إنشاء دفعة تسوية جديدة -->
+  <div id="new-batch-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeModal('new-batch-modal')" class="absolute inset-0 bg-stone-950/60 backdrop-blur-xs"></div>
+    <div class="relative w-full max-w-md rounded-2xl bg-white dark:bg-stone-900 shadow-2xl border border-stone-200 dark:border-stone-800 p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-lg">إنشاء دفعة تسوية مجمعة</h3>
+        <button onclick="closeModal('new-batch-modal')" class="p-2 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form onsubmit="submitNewBatch(event)" class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-semibold mb-1">اسم المورد / تاجر الجملة</label>
+          <input id="batch-supplier" required type="text" value="شركة البركة لتجارة الجملة" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">طريقة التسوية</label>
+          <select id="batch-method" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700">
+            <option value="EXTERNAL_WIRE">مقاصة تجارية خارجية (EXTERNAL_WIRE)</option>
+            <option value="LOCAL_IBURAQ">تحويل فوري محلي (iBURAQ / Bank-e)</option>
+            <option value="PALPAY">محفظة بال باي (PalPay)</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">إجمالي الدفعة ($)</label>
+            <input id="batch-amount" required type="number" step="0.01" min="10" value="1850" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">الرسوم الفعلية ($)</label>
+            <input id="batch-fee" required type="number" step="0.01" min="0" value="25" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 font-mono" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">سعر الصرف الفعلي المستخدم (إن وُجد)</label>
+          <input id="batch-fx" required type="number" step="0.01" min="1" value="3.33" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 font-mono" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-olive-700 hover:bg-olive-800 text-white font-bold transition-colors">
+          توثيق الدفعة وإضافتها للسجل
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- حاوية الإشعارات العائمة (بديل alert) -->
+  <div id="toast-container" class="fixed bottom-20 lg:bottom-6 end-4 z-[60] flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <!-- ==================== المنطق البرمجي (JavaScript) ==================== -->
+  <script>
+    /**
+     * =====================================================================
+     * 1. الثوابت وإعدادات النظام (Configuration & Sharia Rules)
+     * =====================================================================
+     */
+    const FX_RATE_INDICATIVE = 3.33; // سعر صرف إرشادي للعرض بالشيكل فقط
+    const STORAGE_KEY = 'silah_gaza_app_state_v2';
+
+    const AUTO_COVER_LIMIT = 3.00;   // أقصى زيادة تُغطى تلقائياً من الرصيد
+    const REPLY_HOURS = 24;          // مهلة رد المرسل
+    // أصناف تُشترى بالفائض (الأسعار توضيحية وتُستبدل بأسعار المورد)
+    const EXTRA_ITEMS = [
+      { name: 'سكر 1 كجم', price: 1.50 },
+      { name: 'علبة شاي', price: 1.50 },
+      { name: 'بسكويت للأولاد', price: 2.00 },
+      { name: 'معكرونة 400 جم', price: 1.00 },
+      { name: 'صلصة طماطم', price: 1.00 },
+      { name: 'ملح', price: 0.50 },
+    ];
+
+    // مناطق غزة وتكلفة التوصيل التقديرية لكل منطقة
+    const REGIONS = [
+      { id: 'central', name: 'المنطقة الوسطى (دير البلح / النصيرات)', short: 'الوسطى', deliveryFee: 3.00, merchants: 14 },
+      { id: 'khan_younis', name: 'خانيونس ومحيطها', short: 'خانيونس', deliveryFee: 3.50, merchants: 11 },
+      { id: 'gaza_city', name: 'مدينة غزة', short: 'مدينة غزة', deliveryFee: 4.00, merchants: 9 },
+      { id: 'rafah', name: 'رفح والمناطق الجنوبية', short: 'رفح', deliveryFee: 4.00, merchants: 6 },
+      { id: 'north', name: 'شمال قطاع غزة', short: 'الشمال', deliveryFee: 5.00, merchants: 5 },
+    ];
+
+    // التصنيفات المتاحة في المتجر
+    const CATEGORIES = [
+      { id: 'all', name: 'الكل' },
+      { id: 'food', name: 'طرود غذائية' },
+      { id: 'fresh', name: 'سلال طازجة' },
+      { id: 'baby', name: 'أطفال وعناية' },
+      { id: 'gift', name: 'هدايا ومناسبات' },
+      { id: 'energy', name: 'طاقة ومياه' },
+    ];
+
+    // كتالوج الطرود (مكونات وأوزان محددة بدقة لتجنب الغرر والجهالة)
+    const PRODUCTS = [
+      {
+        id: 'pkg-family-food',
+        category: 'food',
+        name: 'الطرد الغذائي العائلي المتكامل',
+        subtitle: 'يكفي أسرة متوسطة لمدة 10 إلى 14 يوماً',
+        estCostUsd: 48.00,
+        weight: '18 كجم تقريباً',
+        badge: 'الأكثر إرسالاً',
+        badgeColor: 'bg-amber-400 text-stone-900',
+        artTheme: 'from-warm-100 to-warm-200 dark:from-stone-800 dark:to-stone-800',
+        artIcon: 'parcel',
+        items: [
+          'دقيق أبيض فاخر (5 كجم)',
+          'أرز مصري حبة قصيرة (2 كجم)',
+          'زيت نباتي للطبخ (1.5 لتر)',
+          'سكر أبيض (2 كجم) + شاي ناعم (250 جم)',
+          'عدس مجروش (1 كجم) + حمص حب (1 كجم)',
+          'معكرونة متنوعة (3 عبوات × 400 جم)',
+          'معلبات فول وحمص وتونة (8 علب متنوعة)',
+          'صلصة طماطم (2 عبوة) + ملح وبهارات أساسية',
+        ],
+        substitutionPolicy: 'في حال نفاد علامة تجارية معينة، يتم استبدالها ببديل مكافئ بالوزن والجودة بعد إبلاغ المرسل.'
+      },
+      {
+        id: 'pkg-basic-food',
+        category: 'food',
+        name: 'طرد الأساسيات السريع',
+        subtitle: 'خيار عملي ومناسب للأسر الصغيرة',
+        estCostUsd: 26.00,
+        weight: '9.5 كجم تقريباً',
+        badge: 'متوفر اليوم',
+        badgeColor: 'bg-emerald-100 text-emerald-800',
+        artTheme: 'from-warm-100 to-warm-200 dark:from-stone-800 dark:to-stone-800',
+        artIcon: 'basket',
+        items: [
+          'دقيق أبيض (2.5 كجم)',
+          'زيت نباتي للطبخ (1 لتر)',
+          'سكر أبيض (1 كجم) + أرز (1 كجم)',
+          'عدس أصفر (1 كجم)',
+          'معلبات مشكلة (4 علب)',
+          'معكرونة (2 عبوة) + صلصة طماطم (1 عبوة)',
+        ],
+        substitutionPolicy: 'يُرسل إشعار واتساب قبل أي استبدال لضمان رضاكم التام.'
+      },
+      {
+        id: 'pkg-fresh-veggies',
+        category: 'fresh',
+        name: 'سلة الخضار والفواكه الطازجة',
+        subtitle: 'قطف وتجهيز صباح نفس يوم التوصيل',
+        estCostUsd: 22.00,
+        weight: '11 كجم تقريباً',
+        badge: 'تحديث يومي',
+        badgeColor: 'bg-lime-100 text-lime-800',
+        artTheme: 'from-warm-100 to-warm-200 dark:from-stone-800 dark:to-stone-800',
+        artIcon: 'veggie',
+        items: [
+          'طماطم طازجة (2 كجم) + خيار (1.5 كجم)',
+          'بطاطس (2.5 كجم) + بصل جاف (1.5 كجم)',
+          'باذنجان أو كوسا حسب الموسم (1 كجم)',
+          'فلفل أخضر وليمون طازج (0.5 كجم)',
+          'فواكه موسمية طازجة (2 كجم)',
+        ],
+        substitutionPolicy: 'قد تتغير أصناف الفاكهة الموسمية وفق المتاح صباحاً بنفس القيمة.'
+      },
+      {
+        id: 'pkg-protein-box',
+        category: 'fresh',
+        name: 'سلة البروتين والمائدة الدافئة',
+        subtitle: 'دجاج طازج وبيض وأجبان مختارة بعناية',
+        estCostUsd: 38.00,
+        weight: '6.5 كجم تقريباً',
+        badge: 'مبردة وآمنة',
+        badgeColor: 'bg-sky-100 text-sky-800',
+        artTheme: 'from-warm-100 to-warm-200 dark:from-stone-800 dark:to-stone-800',
+        artIcon: 'protein',
+        items: [
+          'دجاجتان طازجتان أو مجمدتان (حوالي 3 كجم إجمالي)',
+          'طبق بيض مائدة (30 بيضة)',
+          'جبنة بيضاء / مثلثات (2 عبوة)',
+          'لبنة طازجة أو حلاوة طحينية (500 جم)',
+        ],
+        substitutionPolicy: 'يتم التوصيل خلال نفس اليوم للحفاظ على البرودة والسلامة الغذائية.'
+      },
+      {
+        id: 'pkg-baby-care',
+        category: 'baby',
+        name: 'باقة رعاية الطفل المتكاملة',
+        subtitle: 'حليب أطفال وحفاضات ومنتجات لطيفة',
+        estCostUsd: 42.00,
+        weight: 'حزمة كاملة',
+        badge: 'احتياج أساسي',
+        badgeColor: 'bg-rose-100 text-rose-800',
+        artTheme: 'from-warm-100 to-warm-200 dark:from-stone-800 dark:to-stone-800',
+        artIcon: 'baby',
+        items: [
+          'عبوتان حليب أطفال (تحديد المرحلة العمرية بالملاحظات)',
+          'حفاضات أطفال عبوة توفيرية (تحديد المقاس)',
+          'مناديل مبللة خالية من العطور (2 عبوة)',
+          'شامبو أطفال لطيف + كريم حماية للبشرة',
+        ],
+        substitutionPolicy: 'نؤكد معكم عبر واتساب نوع الحليب ومقاس الحفاضات قبل الشراء.'
+      },
+      {
+        id: 'pkg-hygiene',
+        category: 'baby',
+        name: 'باقة النظافة والعناية المنزلية',
+        subtitle: 'منظفات شخصية ومنزلية اقتصادية',
+        estCostUsd: 24.00,
+        weight: '7 كجم تقريباً',
+        badge: 'متوفر اليوم',
+        badgeColor: 'bg-cyan-100 text-cyan-800',
+        artTheme: 'from-warm-100 to-warm-200 dark:from-stone-800 dark:to-stone-800',
+        artIcon: 'clean',
+        items: [
+          'مسحوق غسيل ملابس (2.5 كجم)',
+          'سائل جلي مركز (1 لتر)',
+          'معقم / مطهر أرضيات (1 لتر)',
+          'صابون أيدي واستحمام (6 قطع)',
+          'شامبو عائلي + معجون وفرشتي أسنان',
+          'ورق مطبخ / مناديل ورقية (3 رولات)',
+        ],
+        substitutionPolicy: 'منتجات أصلية ومختومة من موزعين محليين معتمدين.'
+      },
+      {
+        id: 'pkg-gift-joy',
+        category: 'gift',
+        name: 'باقة «دفا وفرح» للضيافة',
+        subtitle: 'رسالة محبة تفرح القلوب وتُشعرهم بالقرب',
+        estCostUsd: 32.00,
+        weight: 'صندوق هدايا فاخر',
+        badge: 'إهداء خاص',
+        badgeColor: 'bg-amber-100 text-amber-800',
+        artTheme: 'from-warm-100 to-warm-200 dark:from-stone-800 dark:to-stone-800',
+        artIcon: 'gift',
+        items: [
+          'قهوة عربية/تركية محمصة فاخرة بالهيل (500 جم)',
+          'تمور فاخرة منتقاة (1 كجم)',
+          'شوكولاتة مشكلة للضيافة (500 جم)',
+          'مكسرات محمصة طازجة (400 جم)',
+          'بطاقة إهداء ورقية فاخرة مطبوعة باسمك',
+        ],
+        substitutionPolicy: 'تُغلّف بشريطة مرتبة ويصل الطرد كهدية راقية تليق بأهلك.'
+      },
+      {
+        id: 'pkg-energy-light',
+        category: 'energy',
+        name: 'باقة الإنارة والطاقة الاحتياطية',
+        subtitle: 'حلول عملية لإضاءة البيت وشحن الهواتف',
+        estCostUsd: 45.00,
+        weight: 'صندوق محمي',
+        badge: 'محدود الكمية',
+        badgeColor: 'bg-indigo-100 text-indigo-800',
+        artTheme: 'from-warm-100 to-warm-200 dark:from-stone-800 dark:to-stone-800',
+        artIcon: 'energy',
+        items: [
+          'كشاف LED قابل للشحن عالي الإضاءة',
+          'بطارية شحن متنقلة Power Bank (10,000 mAh)',
+          'لوح شحن شمسي صغير محمول (USB)',
+          'طقم بطاريات قلوية + كابل شحن متعدد',
+        ],
+        substitutionPolicy: 'يتم فحص جميع الأجهزة قبل التغليف وإرسال ضمان تجربة لمدة 48 ساعة.'
+      },
+    ];
+
+    // خريطة دورة حياة الطلب (Order State Machine)
+    const ORDER_STEPS = [
+      { key: 'PENDING_PAYMENT', label: 'بانتظار التحويل' },
+      { key: 'FUNDS_HELD', label: 'الأمانة مستلمة' },
+      { key: 'VERIFYING_PRICE', label: 'التحقق من السعر' },
+      { key: 'PURCHASED', label: 'تم الشراء الفعلي' },
+      { key: 'OUT_FOR_DELIVERY', label: 'مع المندوب' },
+      { key: 'DELIVERED', label: 'تم التسليم' },
+    ];
+
+    // الأسئلة الشائعة
+    const FAQS = [
+      {
+        q: 'هل أنتم بائعون للبضاعة أم وكلاء؟ وما الفرق؟',
+        a: 'نحن نعمل بنظام «الوكالة بأجر»؛ نشتري البضاعة بأمانة من المورد المعتمد بمالك وبأمرك، ولا نبيع ما لا نملك، ونأخذ أجراً معلوماً ومعلناً فقط. أي خصم من التاجر أو انخفاض في السعر يبقى حقك.'
+      },
+      {
+        q: 'كيف تتجنبون عمولات السيولة الكاش المرتفعة في غزة؟',
+        a: 'نشترط على الموردين ومندوبي التوصيل استلام مستحقاتهم رقمياً عبر تطبيق بنكي (Bank-e) أو التحويل الفوري iBURAQ أو محفظة PalPay، وعند التوسع نستخدم نظام المقاصة التجارية الرسمية مع المستوردين الكبار مقابل فواتير معتمدة — فلا ندفع شيكل واحد لعمولات سيولة كاش ربوية.'
+      },
+      {
+        q: 'ماذا يحدث إذا تغيّر سعر الصنف في السوق بين لحظة الطلب والشراء؟',
+        a: 'إذا نزل السعر: نشتري بالفرق أصنافاً لأهلك أو نبقيه في رصيدك حسب اختيارك. وإذا ارتفع: تُغطى الزيادة حتى $3 من رصيدك إن كان يكفي، وإلا نسألك: تدفع الفرق، أو نقلل الكمية، أو تلغي الطلب ويعود المبلغ لرصيدك. وإن لم ترد خلال 24 ساعة نطبق ما اخترته وقت الدفع.'
+      },
+      {
+        q: 'كيف تتعاملون مع فرق العملة بين الدولار والشيكل؟',
+        a: 'تبقى أموالك في سجل الطلب بالدولار كأمانة، وتفوضنا ضمن عقد الوكالة بتحويلها للشيكل بسعر الصرف الفعلي للبنك لحظة تنفيذ الشراء داخل غزة فقط، ويُوثق السعر في فاتورتك.'
+      },
+      {
+        q: 'هل يتم تصوير وجوه الأهل عند التسليم؟',
+        a: 'لا على الإطلاق، احتراماً لكرامتهم وخصوصيتهم. نكتفي بصورة الطرد المرتب عند التجهيز، وإشعار تأكيد الاستلام مع رسالة لطيفة للمرسل.'
+      },
+    ];
+
+    /**
+     * =====================================================================
+     * 2. الحالة العامة للتطبيق (State & Persistence)
+     * =====================================================================
+     */
+    const defaultState = {
+      view: 'shop',
+      currency: 'USD', // 'USD' or 'ILS'
+      selectedCategory: 'all',
+      selectedRegionId: 'central',
+      darkMode: false,
+      cart: [
+        { productId: 'pkg-family-food', qty: 1 },
+      ],
+      balance: 4.50,
+      paymentRails: {
+        LOCAL_BANK_E: { enabled: true, title: 'تطبيق بنكي / iBURAQ / PalPay', subtitle: 'فوري • صفر رسوم بوابة' },
+        CARD: { enabled: true, title: 'بطاقة عالمية / Apple Pay', subtitle: 'Visa / Mastercard عبر الشريك المرخص' },
+        MANUAL_WIRE: { enabled: true, title: 'تحويل بنكي يدوي (للطلبات الكبيرة)', subtitle: 'رفع إيصال التحويل البنكي' },
+      },
+      orders: [
+        {
+          id: 'SLH-2041',
+          createdAt: '2026-12-28',
+          senderName: 'م. طارق أبو سمرة (ألمانيا)',
+          recipientName: 'عائلة الحاج أبو طارق',
+          regionId: 'central',
+          giftMessage: 'كل عام وأنتم بخير يا أغلى الناس، والله يرضى عليكم ويحفظكم.',
+          itemsSummary: 'الطرد الغذائي العائلي المتكامل × 1',
+          paymentRail: 'LOCAL_BANK_E',
+          status: 'DELIVERED',
+          estGoodsCost: 48.00,
+          actualGoodsCostUsd: 43.50,
+          fxRateUsed: 3.33,
+          packagingFee: 2.00,
+          deliveryFee: 3.00,
+          wakalaFee: 4.00,
+          gatewayFee: 0.00,
+          totalPaid: 57.00,
+          surplusAmount: 4.50,
+          surplusResolution: 'BALANCE', // NONE | BALANCE | EXTRAS
+          batchId: 'BCH-102',
+          supplierNote: 'تم الشراء من مورد دير البلح المعتمد بفاتورة #9841 مع خصم جملة عاد للعميل.'
+        },
+        {
+          id: 'SLH-2042',
+          createdAt: '2026-12-30',
+          senderName: 'سارة الخالدي (تركيا)',
+          recipientName: 'أم محمد وأولادها',
+          regionId: 'gaza_city',
+          giftMessage: 'من بنتكم سارة، دائماً ببالنا وبدعائنا.',
+          itemsSummary: 'سلة الخضار والفواكه + طرد الأساسيات',
+          paymentRail: 'CARD',
+          status: 'PRICE_DELTA_APPROVAL',
+          estGoodsCost: 48.00,
+          actualGoodsCostUsd: 51.00,
+          fxRateUsed: 3.33,
+          packagingFee: 4.00,
+          deliveryFee: 4.00,
+          wakalaFee: 4.00,
+          gatewayFee: 2.09,
+          totalPaid: 62.09,
+          surplusAmount: -3.00,
+          surplusResolution: 'NONE',
+          batchId: null,
+          supplierNote: 'ارتفع سعر زيت الطبخ والدقيق في سوق المدينة اليوم بقيمة $3.00 إضافية.'
+        },
+        {
+          id: 'SLH-2043',
+          createdAt: '2026-12-31',
+          senderName: 'خالد النجار (الإمارات)',
+          recipientName: 'بيت أبو خالد النجار',
+          regionId: 'khan_younis',
+          giftMessage: 'الله يجمعنا فيكم على خير عن قريب.',
+          itemsSummary: 'باقة رعاية الطفل + باقة دفا وفرح',
+          paymentRail: 'MANUAL_WIRE',
+          status: 'OUT_FOR_DELIVERY',
+          estGoodsCost: 74.00,
+          actualGoodsCostUsd: 74.00,
+          fxRateUsed: 3.33,
+          packagingFee: 4.00,
+          deliveryFee: 3.50,
+          wakalaFee: 7.00,
+          gatewayFee: 0.00,
+          totalPaid: 88.50,
+          surplusAmount: 0.00,
+          surplusResolution: 'NONE',
+          batchId: 'BCH-103',
+          supplierNote: 'الطلب الآن مع المندوب رقم 4 — تسليم خلال ساعتين بإذن الله.'
+        },
+      ],
+      settlementBatches: [
+        {
+          id: 'BCH-102',
+          supplier: 'شركة البركة لتجارة الجملة (الوسطى)',
+          method: 'EXTERNAL_WIRE',
+          totalAmount: 3500.00,
+          actualFee: 35.00,
+          fxRate: 3.33,
+          date: '2026-12-28',
+          status: 'CONFIRMED_BY_SUPPLIER'
+        },
+        {
+          id: 'BCH-103',
+          supplier: 'مركز النخبة الغذائي (خانيونس)',
+          method: 'LOCAL_IBURAQ',
+          totalAmount: 1420.00,
+          actualFee: 0.00,
+          fxRate: 3.33,
+          date: '2026-12-31',
+          status: 'SENT'
+        }
+      ],
+      checkout: {
+        step: 1,
+        recipientName: '',
+        recipientPhone: '',
+        addressDetails: '',
+        senderName: '',
+        giftMessage: 'حفظكم الله ورعاكم، هذا الطرد هدية بسيطة من قلبٍ لا ينساكم أبداً.',
+        packagingFee: 2.00,
+        paymentRail: 'LOCAL_BANK_E',
+        receiptFileName: '',
+        wakalaAccepted: false,
+        surplusPref: 'EXTRAS',
+        riseFallback: 'REDUCE',
+        useBalance: true,
+      }
+    };
+
+    let state = loadState();
+    let activeTrackOrderId = 'SLH-2041';
+
+    /** تحميل الحالة المحفوظة محلياً مع حماية try/catch */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          checkout: { ...structuredClone(defaultState.checkout), ...(parsed.checkout || {}) }
+        };
+      } catch (err) {
+        return structuredClone(defaultState);
+      }
+    }
+
+    /** حفظ الحالة في localStorage */
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          currency: state.currency,
+          selectedRegionId: state.selectedRegionId,
+          darkMode: state.darkMode,
+          cart: state.cart,
+          paymentRails: state.paymentRails,
+          balance: state.balance,
+          orders: state.orders,
+          settlementBatches: state.settlementBatches,
+        }));
+      } catch (err) {
+        // تجاهل بصمت إذا كان التخزين ممتلئاً أو محظوراً
+      }
+    }
+
+    /**
+     * =====================================================================
+     * 3. دوال الحسابات الشرعية والمحاسبية والمساعدة
+     * =====================================================================
+     */
+    function getRegion(regionId) {
+      return REGIONS.find(r => r.id === regionId) || REGIONS[0];
+    }
+
+    /** احتساب أجر الوكالة الثابت بالشرائح (Tiered Flat Fee) */
+    function calcWakalaFee(goodsCostUsd) {
+      if (goodsCostUsd <= 0) return 0;
+      if (goodsCostUsd <= 60) return 4.00;
+      if (goodsCostUsd <= 120) return 7.00;
+      return 10.00; // سقف أعلى للأجر لحماية المشتري من الغلاء
+    }
+
+    /** احتساب كامل بنود الفاتورة ومعادلة بوابة الدفع الدقيقة T = (B + c) / (1 - g) */
+    function calcInvoice(estGoodsCost, regionId, packagingFee, paymentRail) {
+      const region = getRegion(regionId);
+      const deliveryFee = estGoodsCost > 0 ? region.deliveryFee : 0;
+      const wakalaFee = calcWakalaFee(estGoodsCost);
+      const baseAmount = estGoodsCost + (estGoodsCost > 0 ? packagingFee : 0) + deliveryFee + wakalaFee;
+
+      let totalToPay = baseAmount;
+      let gatewayFee = 0;
+
+      if (paymentRail === 'CARD' && baseAmount > 0) {
+        const g = 0.029;
+        const c = 0.30;
+        totalToPay = (baseAmount + c) / (1 - g);
+        gatewayFee = totalToPay - baseAmount;
+      }
+
+      return {
+        estGoodsCost: round2(estGoodsCost),
+        packagingFee: round2(estGoodsCost > 0 ? packagingFee : 0),
+        deliveryFee: round2(deliveryFee),
+        wakalaFee: round2(wakalaFee),
+        baseAmount: round2(baseAmount),
+        gatewayFee: round2(gatewayFee),
+        totalToPay: round2(totalToPay),
+      };
+    }
+
+    function round2(n) {
+      return Math.round((Number(n) + Number.EPSILON) * 100) / 100;
+    }
+
+    function formatMoney(usdAmount) {
+      const val = Number(usdAmount) || 0;
+      if (state.currency === 'ILS') {
+        return `${(val * FX_RATE_INDICATIVE).toFixed(0)} ₪`;
+      }
+      return `\u200E${val < 0 ? '-' : ''}$${Math.abs(val).toFixed(2)}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /** شراء أصناف بالفائض، وما يتبقى يضاف للرصيد */
+    function applySurplus(order, amount) {
+      let left = round2(amount);
+      const bought = [];
+      if (order.surplusPref === 'EXTRAS') {
+        let added = true;
+        while (added) {
+          added = false;
+          for (const it of EXTRA_ITEMS) {
+            if (it.price <= left) { bought.push(it); left = round2(left - it.price); added = true; }
+          }
+        }
+      }
+      state.balance = round2(state.balance + left);
+      order.extras = bought;
+      order.toBalance = left;
+      order.surplusResolution = bought.length ? 'EXTRAS' : 'BALANCE';
+    }
+
+    function surplusText(order) {
+      const parts = [];
+      if (order.extras?.length) parts.push('أصناف إضافية: ' + order.extras.map(x => `${x.name} (${formatMoney(x.price)})`).join('، '));
+      if (order.toBalance > 0) parts.push(`أضيف إلى الرصيد: ${formatMoney(order.toBalance)}`);
+      return parts.join(' • ');
+    }
+
+    /** ما يُخصم من الرصيد وما يُدفع فعلياً (رسوم البطاقة على المدفوع فقط) */
+    function calcDue(inv, rail) {
+      const used = state.checkout.useBalance ? round2(Math.min(state.balance, inv.baseAmount)) : 0;
+      const rest = round2(inv.baseAmount - used);
+      const due = rail === 'CARD' && rest > 0 ? round2((rest + 0.30) / (1 - 0.029)) : rest;
+      return { used, due, fee: round2(due - rest) };
+    }
+
+    /** إشعار عائم أنيق بدلاً من alert() */
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-olive-800 text-white border-emerald-600',
+        warning: 'bg-amber-600 text-white border-amber-400',
+        error: 'bg-rose-700 text-white border-rose-500',
+        info: 'bg-stone-800 text-white border-stone-600',
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto rounded-2xl border px-4 py-3 text-sm font-medium shadow-xl flex items-center gap-2.5 transition-all duration-300 translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+      el.innerHTML = `<span class="flex-1 leading-snug">${escapeHtml(message)}</span>`;
+      container.replaceChildren(el);
+      requestAnimationFrame(() => {
+        el.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        el.classList.add('opacity-0', '-translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 3400);
+    }
+
+    /** نسخ نص للحافظة باستخدام document.execCommand المتوافق مع iframe */
+    function copyTextToClipboard(text, label = 'النص') {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(temp);
+        if (ok) {
+          showToast(`تم نسخ ${label}: ${text}`, 'success');
+        } else {
+          showToast(`انسخ ${label} يدوياً: ${text}`, 'info');
+        }
+      } catch (err) {
+        showToast(`انسخ ${label} يدوياً: ${text}`, 'info');
+      }
+    }
+
+    /** رسومات SVG فنية مخصصة وجميلة للطرود بدلاً من صور خارجية قد تتعطل */
+    function getProductArtworkSvg(type) {
+      const icons = {
+        parcel: `<svg class="w-14 h-14 text-olive-600 dark:text-emerald-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>`,
+        basket: `<svg class="w-14 h-14 text-olive-600 dark:text-emerald-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18l-1.8 9a2 2 0 01-2 1.6H6.8a2 2 0 01-2-1.6L3 10zm5-6l-3 6m11-6l3 6m-9 4v3m4-3v3"/></svg>`,
+        veggie: `<svg class="w-14 h-14 text-olive-600 dark:text-emerald-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 19c0-7 5-13 14-14-1 9-7 14-14 14zm0 0l7-7"/></svg>`,
+        protein: `<svg class="w-14 h-14 text-olive-600 dark:text-emerald-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c3.5 0 6.5 5 6.5 10a6.5 6.5 0 01-13 0c0-5 3-10 6.5-10z"/></svg>`,
+        baby: `<svg class="w-14 h-14 text-olive-600 dark:text-emerald-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm-3-9h.01M15 12h.01M9.5 15.5a3.5 3.5 0 005 0M12 3c0 2 1 3 2 3"/></svg>`,
+        clean: `<svg class="w-14 h-14 text-olive-600 dark:text-emerald-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>`,
+        gift: `<svg class="w-14 h-14 text-olive-600 dark:text-emerald-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 12v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8m16 0H4m16 0l-1.5-4.5h-13L4 12m8-4.5V22m0-14.5C10.5 4.2 8 3 6.5 4.5S8 7.5 12 7.5zm0 0c1.5-3.3 4-4.5 5.5-3S16 7.5 12 7.5z"/></svg>`,
+        energy: `<svg class="w-14 h-14 text-olive-600 dark:text-emerald-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>`,
+      };
+      return icons[type] || icons.parcel;
+    }
+
+    /**
+     * =====================================================================
+     * 4. التنقل والمظهر والعملة
+     * =====================================================================
+     */
+    function switchView(viewName) {
+      state.view = viewName;
+      document.querySelectorAll('.spa-view').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      // تحديث أزرار سطح المكتب
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === viewName;
+        btn.classList.toggle('bg-white', active);
+        btn.classList.toggle('dark:bg-stone-900', active);
+        btn.classList.toggle('text-olive-800', active);
+        btn.classList.toggle('dark:text-emerald-300', active);
+        btn.classList.toggle('shadow-sm', active);
+        btn.classList.toggle('text-stone-600', !active);
+        btn.classList.toggle('dark:text-stone-300', !active);
+      });
+
+      // تحديث أزرار الجوال
+      document.querySelectorAll('.mnav-btn').forEach(btn => {
+        const active = btn.dataset.mnav === viewName;
+        btn.classList.toggle('text-olive-700', active);
+        btn.classList.toggle('dark:text-emerald-300', active);
+        btn.classList.toggle('bg-emerald-50', active);
+        btn.classList.toggle('dark:bg-emerald-950/40', active);
+        btn.classList.toggle('text-stone-500', !active);
+        btn.classList.toggle('dark:text-stone-400', !active);
+      });
+
+      if (viewName === 'track') renderTrackView();
+      if (viewName === 'transparency') updateCalculator();
+      if (viewName === 'admin') renderAdminView();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleCurrency() {
+      state.currency = state.currency === 'USD' ? 'ILS' : 'USD';
+      document.getElementById('currency-label').textContent = state.currency === 'USD' ? 'USD $' : 'ILS ₪';
+      document.getElementById('fx-notice-bar').classList.toggle('hidden', state.currency === 'USD');
+      saveState();
+      renderRegionControls();
+      renderProducts();
+      renderCart();
+      updateCalculator();
+      if (state.view === 'track') renderTrackView();
+      if (state.view === 'admin') renderAdminView();
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', Boolean(state.darkMode));
+    }
+
+    function toggleTheme() {
+      state.darkMode = !state.darkMode;
+      applyTheme();
+      saveState();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id)?.classList.add('hidden');
+    }
+
+    /**
+     * =====================================================================
+     * 5. واجهة المتجر (المناطق، الفلاتر، البطاقات، تفاصيل الطرد)
+     * =====================================================================
+     */
+    function renderRegionControls() {
+      const optionsHtml = REGIONS.map(r =>
+        `<option value="${r.id}" ${r.id === state.selectedRegionId ? 'selected' : ''}>${r.name}</option>`
+      ).join('');
+      const sel = document.getElementById('region-select');
+      const calcSel = document.getElementById('calc-region');
+      const customSel = document.getElementById('custom-region-select');
+      if (sel) sel.innerHTML = optionsHtml;
+      if (calcSel) calcSel.innerHTML = optionsHtml;
+      if (customSel) customSel.innerHTML = optionsHtml;
+
+      const region = getRegion(state.selectedRegionId);
+      const badge = document.getElementById('region-fee-badge');
+      if (badge) {
+        badge.textContent = `أجر التوصيل: ${formatMoney(region.deliveryFee)} • ${region.merchants} مورّد رقمي`;
+      }
+    }
+
+    function changeRegion(regionId) {
+      state.selectedRegionId = regionId;
+      saveState();
+      renderRegionControls();
+      renderCart();
+      showToast(`تم اختيار منطقة ${getRegion(regionId).short}`, 'info');
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = state.selectedCategory === cat.id;
+        return `
+          <button onclick="selectCategory('${cat.id}')" class="whitespace-nowrap px-4 py-2 rounded-2xl text-sm font-semibold border transition-all min-h-[40px] ${
+            active
+              ? 'bg-olive-700 text-white border-olive-700 shadow-sm'
+              : 'bg-white dark:bg-stone-900 text-stone-600 dark:text-stone-300 border-stone-200 dark:border-stone-800 hover:border-olive-500'
+          }">
+            ${cat.name}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      state.selectedCategory = catId;
+      renderCategoryPills();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const query = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = state.selectedCategory === 'all' || p.category === state.selectedCategory;
+        const matchSearch = !query || p.name.toLowerCase().includes(query) || p.subtitle.toLowerCase().includes(query) || p.items.some(i => i.toLowerCase().includes(query));
+        return matchCat && matchSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-2xl bg-white dark:bg-stone-900 border border-dashed border-stone-300 dark:border-stone-700 p-10 text-center space-y-2">
+            <div class="font-bold text-lg">لا توجد طرود مطابقة لبحثك</div>
+            <p class="text-sm text-stone-500">جرّب مسح نص البحث أو إرسال طلب خاص من قسم «اطلب ما تحتاجه».</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 overflow-hidden flex sm:flex-col">
+          <button onclick="openProductModal('${p.id}')" aria-label="${p.name}" class="w-24 sm:w-full sm:h-32 shrink-0 bg-gradient-to-br ${p.artTheme} flex items-center justify-center">${getProductArtworkSvg(p.artIcon)}</button>
+          <div class="p-4 flex-1 min-w-0 flex flex-col gap-3">
+            <div>
+              <h3 class="font-bold text-sm sm:text-base leading-relaxed">${p.name}</h3>
+              <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">${p.weight}</p>
+              <button onclick="openProductModal('${p.id}')" class="text-xs text-olive-700 dark:text-emerald-300 underline underline-offset-4 mt-2">المحتويات (${p.items.length})</button>
+            </div>
+            <div class="mt-auto flex items-center justify-between gap-2">
+              <span class="font-mono font-bold text-lg">${formatMoney(p.estCostUsd)}</span>
+              <button onclick="addToCart('${p.id}')" class="px-4 py-2 rounded-xl bg-olive-700 hover:bg-olive-800 text-white font-bold text-sm min-h-[40px]">أضف</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openProductModal(productId) {
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+      const body = document.getElementById('product-modal-body');
+      const wakala = calcWakalaFee(p.estCostUsd);
+      body.innerHTML = `
+        <div class="relative h-44 bg-gradient-to-br ${p.artTheme} flex items-center justify-center rounded-t-3xl">
+          <button onclick="closeModal('product-modal')" aria-label="إغلاق" class="absolute top-4 end-4 w-9 h-9 rounded-full bg-black/25 hover:bg-black/40 text-white flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+          <span class="absolute bottom-3 start-4 px-3 py-1 rounded-full bg-black/25 text-white text-xs font-medium">${p.weight}</span>
+          ${getProductArtworkSvg(p.artIcon)}
+        </div>
+        <div class="p-6 space-y-5">
+          <div>
+            <h3 class="text-xl font-bold">${p.name}</h3>
+            <p class="text-sm text-stone-500 dark:text-stone-400 mt-1">${p.subtitle}</p>
+          </div>
+          <div class="space-y-2">
+            <h4 class="font-bold text-sm text-olive-800 dark:text-emerald-300">المكونات الدقيقة والأوزان (لمنع الجهالة):</h4>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              ${p.items.map(it => `<li class="flex items-start gap-2 p-2.5 rounded-xl bg-stone-50 dark:bg-stone-800"><svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span>${it}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/60 p-3.5 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
+            <strong>سياسة الاستبدال:</strong> ${p.substitutionPolicy}
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-stone-200 dark:border-stone-800">
+            <div>
+              <div class="text-xs text-stone-500">تكلفة البضاعة: <strong class="font-mono text-stone-800 dark:text-white">${formatMoney(p.estCostUsd)}</strong></div>
+              <div class="text-[11px] text-stone-500">عمولة الوكالة (إذا كان الطلب وحده): <span class="font-mono">${formatMoney(wakala)}</span></div>
+            </div>
+            <button onclick="addToCart('${p.id}'); closeModal('product-modal');" class="px-6 py-3 rounded-2xl bg-olive-700 hover:bg-olive-800 text-white font-bold text-sm transition-colors">
+              إضافة للسلة
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById('product-modal').classList.remove('hidden');
+    }
+
+    function openCustomRequestModal() {
+      document.getElementById('custom-request-modal').classList.remove('hidden');
+    }
+
+    function submitCustomRequest(event) {
+      event.preventDefault();
+      closeModal('custom-request-modal');
+      event.target.reset();
+      showToast('تم استلام طلبك الخاص! سيتواصل معك فريق صِلة بالتكلفة الحقيقية من المورد قريباً.', 'success');
+    }
+
+    /**
+     * =====================================================================
+     * 6. إدارة السلة والدرج الجانبي
+     * =====================================================================
+     */
+    function getCartGoodsTotal() {
+      return state.cart.reduce((sum, item) => {
+        const p = PRODUCTS.find(x => x.id === item.productId);
+        return sum + (p ? p.estCostUsd * item.qty : 0);
+      }, 0);
+    }
+
+    function getCartQtyTotal() {
+      return state.cart.reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function addToCart(productId) {
+      const existing = state.cart.find(i => i.productId === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ productId, qty: 1 });
+      }
+      saveState();
+      renderCart();
+      const p = PRODUCTS.find(x => x.id === productId);
+      showToast(`أُضيف «${p.name}» إلى السلة`, 'success');
+    }
+
+    function updateCartQty(productId, delta) {
+      const idx = state.cart.findIndex(i => i.productId === productId);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      saveState();
+      renderCart();
+    }
+
+    function openCartDrawer() {
+      renderCart();
+      document.getElementById('cart-drawer').classList.remove('hidden');
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cart-drawer').classList.add('hidden');
+    }
+
+    function renderCart() {
+      document.getElementById('cart-badge').textContent = getCartQtyTotal();
+      const container = document.getElementById('cart-items-container');
+      const footer = document.getElementById('cart-footer');
+      if (!container || !footer) return;
+
+      if (!state.cart.length) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-16 space-y-3">
+            <div class="w-16 h-16 rounded-2xl bg-stone-100 dark:bg-stone-800 flex items-center justify-center text-stone-400">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            </div>
+            <div class="font-bold text-stone-700 dark:text-stone-200">سلتك فارغة حالياً</div>
+            <p class="text-xs text-stone-500 max-w-xs">اختر طرداً غذائياً أو سلة هدايا لتصل لأهلك بأمانة وكرامة.</p>
+          </div>
+        `;
+        footer.innerHTML = `<button onclick="closeCartDrawer()" class="w-full py-3 rounded-2xl bg-stone-200 dark:bg-stone-800 font-bold text-sm">متابعة التصفح</button>`;
+        return;
+      }
+
+      container.innerHTML = state.cart.map(item => {
+        const p = PRODUCTS.find(x => x.id === item.productId);
+        if (!p) return '';
+        return `
+          <div class="rounded-2xl border border-stone-200 dark:border-stone-800 p-3 flex items-center gap-3 bg-white dark:bg-stone-900">
+            <div class="w-14 h-14 rounded-xl bg-gradient-to-br ${p.artTheme} flex items-center justify-center shrink-0 scale-90">
+              <div class="scale-50">${getProductArtworkSvg(p.artIcon)}</div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="font-bold text-sm leading-relaxed">${p.name}</div>
+              <div class="text-xs text-stone-500 font-mono">${formatMoney(p.estCostUsd)} × ${item.qty}</div>
+            </div>
+            <div class="flex items-center gap-1.5 bg-stone-100 dark:bg-stone-800 rounded-xl p-1">
+              <button onclick="updateCartQty('${p.id}', -1)" class="w-9 h-9 rounded-lg bg-white dark:bg-stone-700 font-bold text-sm flex items-center justify-center hover:bg-rose-50">-</button>
+              <span class="w-6 text-center text-xs font-mono font-bold">${item.qty}</span>
+              <button onclick="updateCartQty('${p.id}', 1)" class="w-9 h-9 rounded-lg bg-white dark:bg-stone-700 font-bold text-sm flex items-center justify-center hover:bg-emerald-50">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const goods = getCartGoodsTotal();
+      const inv = calcInvoice(goods, state.selectedRegionId, state.checkout.packagingFee, 'LOCAL_BANK_E');
+      footer.innerHTML = `
+        <div class="space-y-2 text-xs">
+          <div class="flex justify-between"><span class="text-stone-500">تكلفة البضاعة التقديرية</span><span class="font-mono font-semibold">${formatMoney(inv.estGoodsCost)}</span></div>
+          <div class="flex justify-between"><span class="text-stone-500">التغليف وبطاقة الإهداء</span><span class="font-mono font-semibold">${formatMoney(inv.packagingFee)}</span></div>
+          <div class="flex justify-between"><span class="text-stone-500">أجر توصيل (${getRegion(state.selectedRegionId).short})</span><span class="font-mono font-semibold">${formatMoney(inv.deliveryFee)}</span></div>
+          <div class="flex justify-between text-olive-700 dark:text-emerald-300 font-semibold"><span>عمولة الوكالة (شريحة ثابتة)</span><span class="font-mono">${formatMoney(inv.wakalaFee)}</span></div>
+          <div class="border-t border-stone-200 dark:border-stone-700 pt-2 flex justify-between text-sm font-bold">
+            <span>الإجمالي قبل رسوم البوابة</span>
+            <span class="font-mono">${formatMoney(inv.baseAmount)}</span>
+          </div>
+        </div>
+        <button onclick="startCheckout()" class="w-full py-3.5 rounded-2xl bg-olive-700 hover:bg-olive-800 text-white font-bold text-sm shadow-md transition-colors">
+          متابعة الدفع وتوثيق الوكالة
+        </button>
+      `;
+    }
+
+    /**
+     * =====================================================================
+     * 7. عملية إتمام الطلب (3 خطوات مع بطاقة إهداء حية وعقد الوكالة)
+     * =====================================================================
+     */
+    function startCheckout() {
+      if (!state.cart.length) {
+        showToast('السلة فارغة، أضف طرداً أولاً.', 'warning');
+        return;
+      }
+      // التأكد أن قناة الدفع المختارة ما زالت مفعلة من لوحة الإدارة
+      const enabledRails = Object.keys(state.paymentRails).filter(k => state.paymentRails[k].enabled);
+      if (!enabledRails.length) {
+        showToast('عذراً، جميع قنوات الدفع متوقفة مؤقتاً من لوحة الإدارة.', 'error');
+        return;
+      }
+      if (!state.paymentRails[state.checkout.paymentRail]?.enabled) {
+        state.checkout.paymentRail = enabledRails[0];
+      }
+      state.checkout.step = 1;
+      state.checkout.wakalaAccepted = false;
+      closeCartDrawer();
+      renderCheckoutModal();
+      document.getElementById('checkout-modal').classList.remove('hidden');
+    }
+
+    function setCheckoutStep(step) {
+      if (step === 2) {
+        if (!state.checkout.recipientName.trim() || !state.checkout.senderName.trim()) {
+          showToast('يرجى إدخال اسم المستلم واسم المرسل (للبطاقة).', 'warning');
+          return;
+        }
+      }
+      state.checkout.step = step;
+      renderCheckoutModal();
+    }
+
+    function renderCheckoutModal() {
+      const step = state.checkout.step;
+      const titles = {
+        1: 'الخطوة 1 من 3: بيانات المستلم وبطاقة الإهداء',
+        2: 'الخطوة 2 من 3: اختيار قناة الدفع الرقمية',
+        3: 'الخطوة 3 من 3: مراجعة الفاتورة والتوقيع على التوكيل الإلكتروني',
+      };
+      document.getElementById('checkout-step-subtitle').textContent = titles[step];
+
+      [1, 2, 3].forEach(n => {
+        const pill = document.getElementById(`step-pill-${n}`);
+        if (n === step) {
+          pill.className = 'text-center py-2 rounded-xl bg-olive-700 text-white shadow-sm';
+        } else if (n < step) {
+          pill.className = 'text-center py-2 rounded-xl bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300';
+        } else {
+          pill.className = 'text-center py-2 rounded-xl bg-stone-100 text-stone-400 dark:bg-stone-800';
+        }
+      });
+
+      const body = document.getElementById('checkout-body');
+      const goods = getCartGoodsTotal();
+      const inv = calcInvoice(goods, state.selectedRegionId, state.checkout.packagingFee, state.checkout.paymentRail);
+
+      if (step === 1) {
+        body.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold mb-1">اسم المستلم (الأهل) *</label>
+                  <input type="text" value="${escapeHtml(state.checkout.recipientName)}" oninput="state.checkout.recipientName=this.value" placeholder="مثال: عائلة أبو محمد" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm focus:outline-none focus:ring-2 focus:ring-olive-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-1">جوال المستلم داخل غزة *</label>
+                  <input type="tel" dir="ltr" value="${escapeHtml(state.checkout.recipientPhone)}" oninput="state.checkout.recipientPhone=this.value" placeholder="059xxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm text-start font-mono focus:outline-none focus:ring-2 focus:ring-olive-500" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">العنوان التفصيلي / أقرب معلم (${getRegion(state.selectedRegionId).short})</label>
+                <input type="text" value="${escapeHtml(state.checkout.addressDetails)}" oninput="state.checkout.addressDetails=this.value" placeholder="الحي، الشارع، أو أقرب مدرسة/مسجد..." class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm focus:outline-none focus:ring-2 focus:ring-olive-500" />
+                <p class="text-[11px] text-stone-400 mt-1 flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                  تُعزل بيانات المستلم برمجياً ولا تظهر إلا للمندوب المكلف بالتسليم فقط.
+                </p>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">اسم المرسل الذي سيظهر على الهدية *</label>
+                <input type="text" value="${escapeHtml(state.checkout.senderName)}" oninput="state.checkout.senderName=this.value; updateGiftPreview();" placeholder="مثال: ابنكم أحمد (من ألمانيا)" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm focus:outline-none focus:ring-2 focus:ring-olive-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">رسالة الإهداء الشخصية</label>
+                <textarea rows="3" oninput="state.checkout.giftMessage=this.value; updateGiftPreview();" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-sm focus:outline-none focus:ring-2 focus:ring-olive-500">${escapeHtml(state.checkout.giftMessage)}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1.5">خيار التغليف والبطاقة</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                  <label class="flex items-center gap-2 p-3 rounded-xl border border-stone-200 dark:border-stone-700 cursor-pointer has-[:checked]:border-olive-600 has-[:checked]:bg-emerald-50/70 dark:has-[:checked]:bg-emerald-950/30">
+                    <input type="radio" name="co-pack" value="2" ${state.checkout.packagingFee === 2 ? 'checked' : ''} onchange="state.checkout.packagingFee=2; renderCart();" class="accent-olive-700" />
+                    <span>تغليف مرتب + بطاقة (<span class="font-mono">$2.00</span>)</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-3 rounded-xl border border-stone-200 dark:border-stone-700 cursor-pointer has-[:checked]:border-olive-600 has-[:checked]:bg-emerald-50/70 dark:has-[:checked]:bg-emerald-950/30">
+                    <input type="radio" name="co-pack" value="4" ${state.checkout.packagingFee === 4 ? 'checked' : ''} onchange="state.checkout.packagingFee=4; renderCart();" class="accent-olive-700" />
+                    <span>صندوق هدية فاخر وشريطة (<span class="font-mono">$4.00</span>)</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- معاينة حية لبطاقة الإهداء -->
+            <div class="lg:col-span-5 flex flex-col justify-center">
+              <div class="rounded-2xl bg-gradient-to-br from-amber-50 via-warm-100 to-emerald-50 dark:from-stone-800 dark:to-olive-900/40 border-2 border-amber-200/80 dark:border-amber-700/50 p-6 shadow-inner text-center space-y-4">
+                <div class="text-[11px] font-bold tracking-wide text-amber-700 dark:text-amber-300">معاينة بطاقة الإهداء المطبوعة</div>
+                <div class="w-10 h-10 mx-auto rounded-full bg-olive-700 text-amber-200 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                </div>
+                <p id="gift-preview-msg" class="text-sm font-medium text-stone-700 dark:text-stone-200 leading-relaxed min-h-[56px]">
+                  «${escapeHtml(state.checkout.giftMessage)}»
+                </p>
+                <div class="border-t border-amber-200/80 dark:border-stone-700 pt-3">
+                  <div class="text-[11px] text-stone-500 dark:text-stone-400">بكل المحبة من</div>
+                  <div id="gift-preview-sender" class="font-bold text-olive-800 dark:text-emerald-300 mt-0.5">${escapeHtml(state.checkout.senderName || 'اسمك هنا...')}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-5 mt-5 border-t border-stone-200 dark:border-stone-800">
+            <button onclick="setCheckoutStep(2)" class="px-7 py-3 rounded-2xl bg-olive-700 hover:bg-olive-800 text-white font-bold text-sm transition-colors">
+              التالي: اختيار قناة الدفع ←
+            </button>
+          </div>
+        `;
+      } else if (step === 2) {
+        const enabledRails = Object.entries(state.paymentRails).filter(([_, r]) => r.enabled);
+        const railDetailsHtml = getPaymentRailDetailsHtml(state.checkout.paymentRail);
+        body.innerHTML = `
+          <div class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              ${enabledRails.map(([key, r]) => `
+                <button onclick="selectCheckoutRail('${key}')" class="text-start p-4 rounded-2xl border-2 transition-all ${
+                  state.checkout.paymentRail === key
+                    ? 'border-olive-700 bg-emerald-50/70 dark:bg-emerald-950/30 shadow-sm'
+                    : 'border-stone-200 dark:border-stone-700 hover:border-olive-400'
+                }">
+                  <div class="font-bold text-sm">${r.title}</div>
+                  <div class="text-[11px] text-stone-500 dark:text-stone-400 mt-1">${r.subtitle}</div>
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="rounded-2xl bg-stone-50 dark:bg-stone-800/70 border border-stone-200 dark:border-stone-700 p-5">
+              ${railDetailsHtml}
+            </div>
+
+            <div class="flex items-center justify-between pt-4 border-t border-stone-200 dark:border-stone-800">
+              <button onclick="setCheckoutStep(1)" class="px-5 py-2.5 rounded-2xl border border-stone-300 dark:border-stone-700 font-semibold text-sm hover:bg-stone-100 dark:hover:bg-stone-800">→ السابق</button>
+              <button onclick="setCheckoutStep(3)" class="px-7 py-3 rounded-2xl bg-olive-700 hover:bg-olive-800 text-white font-bold text-sm transition-colors">التالي: الفاتورة والتوكيل ←</button>
+            </div>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="space-y-5">
+            <div class="rounded-2xl bg-warm-100/80 dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 p-5 space-y-2.5 text-sm">
+              <div class="font-bold text-base pb-2 border-b border-stone-200 dark:border-stone-700">ملخص الفاتورة الشفافة</div>
+              <div class="flex justify-between"><span class="text-stone-600 dark:text-stone-300">تكلفة البضاعة التقديرية (C_est)</span><span class="font-mono font-semibold">${formatMoney(inv.estGoodsCost)}</span></div>
+              <div class="flex justify-between"><span class="text-stone-600 dark:text-stone-300">التغليف وبطاقة الإهداء (P)</span><span class="font-mono font-semibold">${formatMoney(inv.packagingFee)}</span></div>
+              <div class="flex justify-between"><span class="text-stone-600 dark:text-stone-300">أجر التوصيل للمندوب (D) — ${getRegion(state.selectedRegionId).short}</span><span class="font-mono font-semibold">${formatMoney(inv.deliveryFee)}</span></div>
+              <div class="flex justify-between text-olive-700 dark:text-emerald-300 font-semibold"><span>عمولة منصة صِلة الثابتة (أجر الوكالة)</span><span class="font-mono">${formatMoney(inv.wakalaFee)}</span></div>
+              <div class="flex justify-between"><span class="text-stone-600 dark:text-stone-300">رسوم بوابة الدفع الفعلية</span><span class="font-mono font-semibold">${formatMoney(calcDue(inv, state.checkout.paymentRail).fee)}</span></div>
+              <div class="border-t border-stone-300 dark:border-stone-600 pt-3 flex justify-between items-center text-base font-bold">
+                <span>الإجمالي النهائي المطلوب</span>
+                <span class="font-mono text-xl text-olive-800 dark:text-emerald-300">${formatMoney(calcDue(inv, state.checkout.paymentRail).due)}</span>
+              </div>
+              <p class="text-[11px] text-stone-500 dark:text-stone-400">
+                قناة الدفع المختارة: <strong>${state.paymentRails[state.checkout.paymentRail].title}</strong> • تُحفظ القيمة بالدولار كأمانة حتى الشراء الفعلي.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <label class="space-y-1 block"><span class="font-bold block">إذا طلع السعر أرخص</span>
+                <select onchange="state.checkout.surplusPref=this.value" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-2.5">
+                  <option value="EXTRAS" ${state.checkout.surplusPref === 'EXTRAS' ? 'selected' : ''}>اشتروا بالفرق أصنافاً لأهلي</option>
+                  <option value="BALANCE" ${state.checkout.surplusPref === 'BALANCE' ? 'selected' : ''}>يبقى في رصيدي</option>
+                </select></label>
+              <label class="space-y-1 block"><span class="font-bold block">إذا ارتفع ولم أرد خلال ${REPLY_HOURS} ساعة</span>
+                <select onchange="state.checkout.riseFallback=this.value" class="w-full rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 px-3 py-2.5">
+                  <option value="REDUCE" ${state.checkout.riseFallback === 'REDUCE' ? 'selected' : ''}>اشتروا بالمبلغ المدفوع بكمية أقل</option>
+                  <option value="CANCEL" ${state.checkout.riseFallback === 'CANCEL' ? 'selected' : ''}>ألغوا الطلب وأبقوا المبلغ في رصيدي</option>
+                </select></label>
+            </div>
+            <p class="text-[11px] text-stone-500">الزيادة حتى $${AUTO_COVER_LIMIT} تُغطى تلقائياً من رصيدك إن كان يكفي.</p>
+            ${state.balance > 0 ? `<label class="flex items-center gap-2 text-sm"><input type="checkbox" ${state.checkout.useBalance ? 'checked' : ''} onchange="state.checkout.useBalance=this.checked; renderCheckoutModal();" class="w-4 h-4 accent-olive-700" /> استخدم رصيدي (${formatMoney(state.balance)}) — يُخصم ${formatMoney(calcDue(inv, state.checkout.paymentRail).used)}</label>` : ''}
+
+            <!-- مربع التوكيل الإلكتروني الإجباري -->
+            <label class="flex items-start gap-3 p-4 rounded-2xl border-2 border-olive-600/40 bg-emerald-50/70 dark:bg-emerald-950/30 cursor-pointer">
+              <input type="checkbox" ${state.checkout.wakalaAccepted ? 'checked' : ''} onchange="state.checkout.wakalaAccepted=this.checked; document.getElementById('confirm-order-btn').disabled=!this.checked;" class="mt-1 w-5 h-5 accent-olive-700 shrink-0 rounded" />
+              <span class="text-xs sm:text-sm leading-relaxed text-stone-800 dark:text-stone-100">
+                <strong>إقرار التوكيل الإلكتروني:</strong> أُوكّل منصة «صِلة» بشراء الأصناف المحددة وتوصيلها للمستلم، وأوافق على دفع التكلفة الفعلية للبضاعة ورسوم التوصيل والتغليف وأجر الوكالة الثابت الموضح أعلاه، وأُفوض المنصة بتحويل المبلغ للشيكل بسعر الصرف الفعلي للبنك وقت الشراء داخل غزة عند الحاجة. وأعلم أن أي فائض يبقى ملكاً لي: يُشترى به أصناف لأهلي أو يبقى في رصيدي حسب اختياري أعلاه، وأفوض المنصة بتطبيق ما اخترته عند ارتفاع السعر.
+              </span>
+            </label>
+
+            <div class="flex items-center justify-between pt-4 border-t border-stone-200 dark:border-stone-800 gap-3">
+              <button onclick="setCheckoutStep(2)" class="px-5 py-2.5 rounded-2xl border border-stone-300 dark:border-stone-700 font-semibold text-sm hover:bg-stone-100 dark:hover:bg-stone-800">→ السابق</button>
+              <button id="confirm-order-btn" onclick="completeOrder()" ${state.checkout.wakalaAccepted ? '' : 'disabled'} class="flex-1 sm:flex-none px-7 py-3.5 rounded-2xl bg-olive-700 hover:bg-olive-800 disabled:bg-stone-300 dark:disabled:bg-stone-700 disabled:text-stone-500 text-white font-bold text-sm shadow-md transition-colors">
+                تأكيد الطلب وإصدار عقد الوكالة
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function updateGiftPreview() {
+      const msgEl = document.getElementById('gift-preview-msg');
+      const senderEl = document.getElementById('gift-preview-sender');
+      if (msgEl) msgEl.textContent = `«${state.checkout.giftMessage}»`;
+      if (senderEl) senderEl.textContent = state.checkout.senderName || 'اسمك هنا...';
+    }
+
+    function selectCheckoutRail(key) {
+      state.checkout.paymentRail = key;
+      renderCheckoutModal();
+    }
+
+    function getPaymentRailDetailsHtml(rail) {
+      if (rail === 'LOCAL_BANK_E') {
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+            <div class="sm:col-span-8 space-y-3 text-sm">
+              <div class="font-bold text-olive-800 dark:text-emerald-300">الدفع الفوري عبر بنكي / iBURAQ / PalPay (تجريبي)</div>
+              <p class="text-xs text-stone-500 dark:text-stone-400">صفر رسوم بوابات دفع دولية — التحويل يدخل مباشرة في حساب الأمانات المخصص للمنصة.</p>
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700">
+                <div><div class="text-[10px] text-stone-400">معرّف iBURAQ (تجريبي)</div><div class="font-mono font-bold text-xs" dir="ltr">SILAH.GAZA.ESCROW</div></div>
+                <button onclick="copyTextToClipboard('SILAH.GAZA.ESCROW', 'معرّف iBURAQ')" class="px-3 py-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 text-xs font-bold">نسخ</button>
+              </div>
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700">
+                <div><div class="text-[10px] text-stone-400">رقم محفظة PalPay (تجريبي)</div><div class="font-mono font-bold text-xs" dir="ltr">0590-000-123</div></div>
+                <button onclick="copyTextToClipboard('0590-000-123', 'رقم PalPay')" class="px-3 py-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 text-xs font-bold">نسخ</button>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">رفع لقطة إيصال التحويل (اختياري في النسخة التجريبية)</label>
+                <input type="file" accept="image/*,.pdf" onchange="state.checkout.receiptFileName=this.files[0]?.name||''" class="w-full text-xs text-stone-500 file:me-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-olive-700 file:text-white file:font-semibold" />
+              </div>
+            </div>
+            <div class="sm:col-span-4 flex flex-col items-center gap-2">
+              <!-- رمز QR توضيحي مرسوم بـ SVG -->
+              <div class="w-32 h-32 rounded-2xl bg-white p-2.5 border border-stone-200 shadow-sm flex items-center justify-center">
+                <svg viewBox="0 0 100 100" class="w-full h-full text-stone-800">
+                  <rect x="6" y="6" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                  <rect x="14" y="14" width="12" height="12" rx="2" fill="currentColor"/>
+                  <rect x="66" y="6" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                  <rect x="74" y="14" width="12" height="12" rx="2" fill="currentColor"/>
+                  <rect x="6" y="66" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                  <rect x="14" y="74" width="12" height="12" rx="2" fill="currentColor"/>
+                  <rect x="44" y="10" width="8" height="8" fill="currentColor"/>
+                  <rect x="44" y="26" width="8" height="16" fill="currentColor"/>
+                  <rect x="10" y="44" width="18" height="8" fill="currentColor"/>
+                  <rect x="38" y="48" width="14" height="14" rx="2" fill="#1f644b"/>
+                  <rect x="62" y="44" width="12" height="8" fill="currentColor"/>
+                  <rect x="82" y="48" width="10" height="20" fill="currentColor"/>
+                  <rect x="44" y="72" width="12" height="12" fill="currentColor"/>
+                  <rect x="64" y="68" width="10" height="22" fill="currentColor"/>
+                  <rect x="80" y="78" width="12" height="12" fill="currentColor"/>
+                </svg>
+              </div>
+              <span class="text-[11px] text-stone-500 font-semibold">Quick QR (نموذج)</span>
+            </div>
+          </div>
+        `;
+      }
+      if (rail === 'CARD') {
+        return `
+          <div class="space-y-3 text-sm">
+            <div class="flex items-center justify-between">
+              <div class="font-bold text-olive-800 dark:text-emerald-300">الدفع بالبطاقة العالمية / Apple Pay (محاكاة)</div>
+              <div class="flex gap-1.5 text-[10px] font-mono font-bold">
+                <span class="px-2 py-0.5 rounded bg-blue-900 text-white">VISA</span>
+                <span class="px-2 py-0.5 rounded bg-red-600 text-white">MC</span>
+              </div>
+            </div>
+            <p class="text-xs text-stone-500 dark:text-stone-400">تُحتسب رسوم بوابة الدفع الفعلية (<span class="font-mono">2.9% + $0.30</span>) كبند مستقل ومعلن في الخطوة التالية دون أي زيادة.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 opacity-85">
+              <input type="text" dir="ltr" placeholder="4242 •••• •••• 4242 (تجريبي)" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 font-mono text-xs" />
+              <input type="text" dir="ltr" placeholder="MM / YY" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 font-mono text-xs" />
+              <input type="text" dir="ltr" placeholder="CVC" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 font-mono text-xs" />
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="space-y-3 text-sm">
+          <div class="font-bold text-olive-800 dark:text-emerald-300">تحويل بنكي يدوي لحساب الشركة المعتمد (تجريبي)</div>
+          <p class="text-xs text-stone-500 dark:text-stone-400">مناسب جداً للطلبات الكبيرة أو الاشتراكات العائلية لتفادي الرسوم النسبية لبوابات الدفع.</p>
+          <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700">
+            <div><div class="text-[10px] text-stone-400">رقم IBAN (نموذج تجريبي)</div><div class="font-mono font-bold text-xs" dir="ltr">PS00 PALS 0000 1234 5678 9000 1</div></div>
+            <button onclick="copyTextToClipboard('PS00PALS00001234567890001', 'IBAN')" class="px-3 py-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 text-xs font-bold">نسخ</button>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">إرفاق إيصال التحويل البنكي</label>
+            <input type="file" accept="image/*,.pdf" onchange="state.checkout.receiptFileName=this.files[0]?.name||''" class="w-full text-xs text-stone-500 file:me-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-olive-700 file:text-white file:font-semibold" />
+          </div>
+        </div>
+      `;
+    }
+
+    function completeOrder() {
+      if (!state.checkout.wakalaAccepted) {
+        showToast('يجب الموافقة على مربع التوكيل الإلكتروني أولاً.', 'warning');
+        return;
+      }
+      const goods = getCartGoodsTotal();
+      const inv = calcInvoice(goods, state.selectedRegionId, state.checkout.packagingFee, state.checkout.paymentRail);
+      const randomNum = 2044 + state.orders.length;
+      const newOrderId = `SLH-${randomNum}`;
+      const itemsSummary = state.cart.map(ci => {
+        const p = PRODUCTS.find(x => x.id === ci.productId);
+        return `${p ? p.name : 'طرد'} × ${ci.qty}`;
+      }).join(' + ');
+
+      const pay = calcDue(inv, state.checkout.paymentRail);
+      state.balance = round2(state.balance - pay.used);
+
+      const newOrder = {
+        id: newOrderId,
+        createdAt: new Date().toISOString().slice(0, 10),
+        senderName: state.checkout.senderName.trim(),
+        recipientName: state.checkout.recipientName.trim(),
+        regionId: state.selectedRegionId,
+        giftMessage: state.checkout.giftMessage.trim(),
+        itemsSummary,
+        paymentRail: state.checkout.paymentRail,
+        status: state.checkout.paymentRail === 'MANUAL_WIRE' && pay.due > 0 ? 'PENDING_PAYMENT' : 'FUNDS_HELD',
+        estGoodsCost: inv.estGoodsCost,
+        actualGoodsCostUsd: null,
+        fxRateUsed: null,
+        packagingFee: inv.packagingFee,
+        deliveryFee: inv.deliveryFee,
+        wakalaFee: inv.wakalaFee,
+        gatewayFee: pay.fee,
+        totalPaid: pay.due,
+        balanceUsed: pay.used,
+        surplusPref: state.checkout.surplusPref,
+        riseFallback: state.checkout.riseFallback,
+        surplusAmount: 0,
+        surplusResolution: 'NONE',
+        batchId: null,
+        supplierNote: state.checkout.paymentRail === 'MANUAL_WIRE' && pay.due > 0 ? 'بانتظار التأكد من وصول التحويل.' : 'المبلغ محفوظ كأمانة لحين التحقق من سعر المورد.',
+      };
+
+      state.orders.unshift(newOrder);
+      state.cart = [];
+      activeTrackOrderId = newOrderId;
+      saveState();
+      renderCart();
+      closeModal('checkout-modal');
+
+      // إظهار نافذة النجاح
+      const body = document.getElementById('order-success-body');
+      body.innerHTML = `
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 flex items-center justify-center">
+          <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h3 class="text-2xl font-bold">بارك الله فيك، تم توثيق طلبك!</h3>
+        <p class="text-sm text-stone-500 dark:text-stone-400 leading-relaxed">
+          ${newOrder.status === 'PENDING_PAYMENT' ? 'صدر عقد الوكالة، وننتظر التأكد من وصول تحويلك لطرد' : 'صدر عقد الوكالة الإلكتروني وحُفظ المبلغ كأمانة مخصصة لطرد'} <strong>${escapeHtml(newOrder.recipientName)}</strong>.
+        </p>
+        <div class="rounded-2xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 p-4 flex items-center justify-between">
+          <div class="text-start">
+            <div class="text-[11px] text-stone-400">رمز تتبع الطلب</div>
+            <div class="font-mono font-bold text-lg text-olive-800 dark:text-emerald-300">${newOrderId}</div>
+          </div>
+          <button onclick="copyTextToClipboard('${newOrderId}', 'رمز الطلب')" class="px-3.5 py-2 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 text-xs font-bold">نسخ الرمز</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 pt-2">
+          <button onclick="closeModal('order-success-modal'); switchView('track');" class="py-3 rounded-2xl bg-olive-700 hover:bg-olive-800 text-white font-bold text-sm">تتبع الطلب الآن</button>
+          <button onclick="closeModal('order-success-modal'); switchView('shop');" class="py-3 rounded-2xl border border-stone-300 dark:border-stone-700 font-bold text-sm">العودة للمتجر</button>
+        </div>
+      `;
+      document.getElementById('order-success-modal').classList.remove('hidden');
+    }
+
+    /**
+     * =====================================================================
+     * 8. واجهة تتبع الطلبات (Order State Machine + الفائض وفرق السعر)
+     * =====================================================================
+     */
+    function handleTrackSearch(event) {
+      event.preventDefault();
+      const val = (document.getElementById('track-input').value || '').trim().toUpperCase();
+      const found = state.orders.find(o => o.id.toUpperCase() === val);
+      if (!found) {
+        showToast('لم يتم العثور على طلب بهذا الرمز. جرّب SLH-2041 أو SLH-2042.', 'warning');
+        return;
+      }
+      activeTrackOrderId = found.id;
+      renderTrackView();
+    }
+
+    function selectDemoOrder(orderId) {
+      activeTrackOrderId = orderId;
+      document.getElementById('track-input').value = orderId;
+      renderTrackView();
+    }
+
+    function getStatusLabel(status) {
+      const map = {
+        PENDING_PAYMENT: { text: 'بانتظار مراجعة التحويل', cls: 'bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-300' },
+        FUNDS_HELD: { text: 'الأمانة مستلمة', cls: 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300' },
+        VERIFYING_PRICE: { text: 'التحقق من السعر', cls: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300' },
+        PRICE_DELTA_APPROVAL: { text: 'بانتظار موافقة فرق السعر', cls: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200' },
+        PURCHASED: { text: 'تم الشراء الفعلي', cls: 'bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300' },
+        OUT_FOR_DELIVERY: { text: 'في طريقه مع المندوب', cls: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' },
+        DELIVERED: { text: 'تم التسليم بنجاح', cls: 'bg-olive-700 text-white' },
+        CANCELLED: { text: 'ملغى — المبلغ في الرصيد', cls: 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200' },
+        SETTLED: { text: 'مكتمل ومُسوّى نهائياً', cls: 'bg-olive-900 text-emerald-100' },
+      };
+      return map[status] || map.FUNDS_HELD;
+    }
+
+    function confirmPayment(orderId) {
+      const o = state.orders.find(x => x.id === orderId);
+      if (!o || o.status !== 'PENDING_PAYMENT') return;
+      o.status = 'FUNDS_HELD';
+      o.supplierNote = 'تم التأكد من وصول التحويل، والمبلغ محفوظ كأمانة.';
+      saveState(); renderAdminView();
+      showToast(`تم تأكيد تحويل الطلب ${o.id}`);
+    }
+
+    function handlePriceDeltaAction(orderId, action) {
+      const o = state.orders.find(x => x.id === orderId);
+      if (!o || o.status !== 'PRICE_DELTA_APPROVAL') return;
+      const delta = round2(Math.abs(o.surplusAmount));
+      let msg;
+      if (action === 'pay') {
+        const fromBalance = round2(Math.min(state.balance, delta));
+        const rest = round2(delta - fromBalance);
+        const due = o.paymentRail === 'CARD' && rest > 0 ? round2((rest + (0.30)) / (1 - 0.029)) : rest;
+        state.balance = round2(state.balance - fromBalance);
+        o.balanceUsed = round2((o.balanceUsed || 0) + fromBalance);
+        o.totalPaid = round2(o.totalPaid + due);
+        o.gatewayFee = round2(o.gatewayFee + due - rest);
+        o.status = 'PURCHASED';
+        msg = `تمت تغطية الفرق: ${formatMoney(fromBalance)} من الرصيد و${formatMoney(due)} دفعة إضافية.`;
+      } else if (action === 'reduce') {
+        o.actualGoodsCostUsd = o.estGoodsCost;
+        o.status = 'PURCHASED';
+        msg = 'يتم الشراء ضمن المبلغ المدفوع مع تقليل الكمية، وتظهر التفاصيل في الفاتورة.';
+      } else {
+        const back = round2(o.totalPaid + (o.balanceUsed || 0));
+        state.balance = round2(state.balance + back);
+        o.status = 'CANCELLED';
+        msg = `أُلغي الطلب وأضيف ${formatMoney(back)} إلى رصيدك.`;
+      }
+      o.surplusAmount = 0;
+      o.supplierNote = msg;
+      saveState();
+      state.view === 'admin' ? renderAdminView() : renderTrackView();
+      showToast(msg, action === 'cancel' ? 'info' : 'success');
+    }
+
+    function renderTrackView() {
+      const chips = document.getElementById('demo-order-chips');
+      chips.innerHTML = `<span class="text-stone-500 font-semibold">طلبات جاهزة للتجربة:</span>` + state.orders.slice(0, 5).map(o => `
+        <button onclick="selectDemoOrder('${o.id}')" class="px-3 py-1 rounded-full font-mono font-semibold border transition-colors ${
+          o.id === activeTrackOrderId
+            ? 'bg-olive-700 text-white border-olive-700'
+            : 'bg-stone-50 dark:bg-stone-800 border-stone-200 dark:border-stone-700 hover:border-olive-500'
+        }">${o.id}</button>
+      `).join('');
+
+      const order = state.orders.find(o => o.id === activeTrackOrderId) || state.orders[0];
+      const container = document.getElementById('track-result-container');
+      if (!order) return;
+
+      const st = getStatusLabel(order.status);
+      const currentIdx = order.status === 'PRICE_DELTA_APPROVAL' ? 2 : ORDER_STEPS.findIndex(s => s.key === order.status);
+
+      let actionBanner = '';
+      if (order.status === 'PRICE_DELTA_APPROVAL') {
+        const delta = Math.abs(order.surplusAmount);
+        const fb = order.riseFallback === 'CANCEL' ? 'يُلغى الطلب ويعود المبلغ لرصيدك' : 'نشتري ضمن المبلغ المدفوع بكمية أقل';
+        actionBanner = `
+          <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-400/80 p-5 space-y-3">
+            <h4 class="font-bold text-amber-900 dark:text-amber-200">ارتفع السعر بـ <span class="font-mono">${formatMoney(delta)}</span> — ماذا تختار؟</h4>
+            <p class="text-xs text-amber-800 dark:text-amber-300">إذا لم ترد خلال ${REPLY_HOURS} ساعة: ${fb}.</p>
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="handlePriceDeltaAction('${order.id}', 'pay')" class="py-2.5 px-5 rounded-xl bg-olive-700 text-white font-bold text-xs">ادفع الفرق (من رصيدي أولاً)</button>
+              <button onclick="handlePriceDeltaAction('${order.id}', 'reduce')" class="py-2.5 px-5 rounded-xl bg-amber-400 text-stone-900 font-bold text-xs">قلّلوا الكمية</button>
+              <button onclick="handlePriceDeltaAction('${order.id}', 'cancel')" class="py-2.5 px-5 rounded-xl bg-white dark:bg-stone-800 border border-rose-400 text-rose-700 dark:text-rose-300 font-bold text-xs">إلغاء الطلب</button>
+            </div>
+          </div>`;
+      }
+      const balanceLine = `<div class="text-sm font-semibold text-olive-700 dark:text-emerald-300">رصيدك الحالي: <span class="font-mono">${formatMoney(state.balance)}</span></div>`;
+
+      container.innerHTML = `
+        <div class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-stone-200 dark:border-stone-800 pb-5">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span class="font-mono font-bold text-2xl text-olive-800 dark:text-emerald-300">${order.id}</span>
+                <span class="px-3 py-1 rounded-full text-xs font-bold ${st.cls}">${st.text}</span>
+              </div>
+              <div class="text-sm text-stone-600 dark:text-stone-300">${escapeHtml(order.itemsSummary)}</div>
+              <div class="text-xs text-stone-400">التاريخ: ${order.createdAt} • المنطقة: ${getRegion(order.regionId).short} • المستلم: ${escapeHtml(order.recipientName)}</div>
+            </div>
+            <div class="text-start sm:text-end">
+              <div class="text-xs text-stone-500">إجمالي ما دُفع</div>
+              <div class="font-mono font-bold text-2xl">${formatMoney(order.totalPaid)}</div>
+            </div>
+          </div>
+
+          ${balanceLine}
+          ${actionBanner}
+
+          <!-- شريط مراحل حالة الطلب -->
+          <div class="overflow-x-auto pb-2 ${order.status === 'CANCELLED' ? 'hidden' : ''}">
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-y-4 gap-x-2">
+              ${ORDER_STEPS.map((s, idx) => {
+                const done = idx < currentIdx || ['DELIVERED', 'SETTLED'].includes(order.status);
+                const current = idx === currentIdx && !done;
+                return `
+                  <div class="flex flex-col items-center text-center gap-1.5">
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold font-mono transition-colors ${
+                      done ? 'bg-olive-700 text-white' : current ? 'bg-amber-400 text-stone-900 ring-4 ring-amber-200/70' : 'bg-stone-100 dark:bg-stone-800 text-stone-400'
+                    }">${done ? '✓' : idx + 1}</div>
+                    <div class="text-[11px] font-semibold leading-tight ${done || current ? 'text-stone-800 dark:text-white' : 'text-stone-400'}">${s.label}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- تفاصيل الفاتورة الشفافة وبطاقة الإهداء -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="rounded-2xl bg-stone-50 dark:bg-stone-800/70 p-5 space-y-2 text-xs sm:text-sm">
+              <h4 class="font-bold pb-2 border-b border-stone-200 dark:border-stone-700">بيان التكلفة والمطابقة المحاسبية</h4>
+              <div class="flex justify-between"><span>التقديري للبضاعة (<span class="font-mono">C_est</span>)</span><span class="font-mono">${formatMoney(order.estGoodsCost)}</span></div>
+              <div class="flex justify-between"><span>الفعلي من المورد (<span class="font-mono">C_actual</span>)</span><span class="font-mono font-bold">${order.actualGoodsCostUsd !== null ? formatMoney(order.actualGoodsCostUsd) : 'بانتظار الشراء'}</span></div>
+              <div class="flex justify-between"><span>سعر الصرف المنفّذ فعلياً</span><span class="font-mono">${order.fxRateUsed ? `1$ = ${order.fxRateUsed}₪` : '—'}</span></div>
+              <div class="flex justify-between"><span>التغليف + التوصيل</span><span class="font-mono">${formatMoney(order.packagingFee + order.deliveryFee)}</span></div>
+              <div class="flex justify-between text-olive-700 dark:text-emerald-300 font-semibold"><span>أجر الوكالة المعلن</span><span class="font-mono">${formatMoney(order.wakalaFee)}</span></div>
+              <div class="flex justify-between"><span>رسوم بوابة الدفع الفعلية</span><span class="font-mono">${formatMoney(order.gatewayFee)}</span></div>
+              ${surplusText(order) ? `<div class="pt-2 border-t border-stone-200 dark:border-stone-700 text-emerald-700 dark:text-emerald-300 font-bold">${surplusText(order)}</div>` : ''}
+              ${order.balanceUsed ? `<div class="flex justify-between"><span>مخصوم من الرصيد</span><span class="font-mono">${formatMoney(order.balanceUsed)}</span></div>` : ''}
+            </div>
+
+            <div class="rounded-2xl bg-gradient-to-br from-warm-100 to-emerald-50 dark:from-stone-800 dark:to-olive-900/30 border border-stone-200 dark:border-stone-700 p-5 flex flex-col justify-between gap-4">
+              <div>
+                <div class="text-xs font-bold text-amber-700 dark:text-amber-300 mb-1">رسالة الإهداء المرفقة</div>
+                <p class="text-sm font-medium leading-relaxed">«${escapeHtml(order.giftMessage)}»</p>
+                <div class="text-xs text-stone-500 mt-2">— ${escapeHtml(order.senderName)}</div>
+              </div>
+              <div class="rounded-xl bg-white/80 dark:bg-stone-900/60 p-3 text-xs text-stone-600 dark:text-stone-300">
+                <strong>ملاحظة الميدان:</strong> ${escapeHtml(order.supplierNote)}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * =====================================================================
+     * 9. حاسبة شفافية الوكالة والأسئلة الشائعة
+     * =====================================================================
+     */
+    function updateCalculator() {
+      const slider = document.getElementById('calc-goods-slider');
+      if (!slider) return;
+      const goods = Number(slider.value);
+      const regionId = document.getElementById('calc-region').value || state.selectedRegionId;
+      const pack = Number(document.getElementById('calc-pack').value || 2);
+      const rail = document.querySelector('input[name="calc-rail"]:checked')?.value || 'LOCAL';
+      const inv = calcInvoice(goods, regionId, pack, rail === 'CARD' ? 'CARD' : 'LOCAL_BANK_E');
+
+      document.getElementById('calc-goods-display').textContent = formatMoney(goods);
+      document.getElementById('calc-output').innerHTML = `
+        <div class="flex justify-between"><span>تكلفة البضاعة التقديرية (C_est)</span><span class="font-mono font-semibold">${formatMoney(inv.estGoodsCost)}</span></div>
+        <div class="flex justify-between"><span>التغليف وبطاقة الإهداء (P)</span><span class="font-mono font-semibold">${formatMoney(inv.packagingFee)}</span></div>
+        <div class="flex justify-between"><span>أجر توصيل المندوب (D)</span><span class="font-mono font-semibold">${formatMoney(inv.deliveryFee)}</span></div>
+        <div class="flex justify-between text-olive-700 dark:text-emerald-300 font-semibold"><span>عمولة منصة صِلة الثابتة (F)</span><span class="font-mono">${formatMoney(inv.wakalaFee)}</span></div>
+        <div class="flex justify-between text-stone-500"><span>رسوم بوابة الدفع الفعلية</span><span class="font-mono">${formatMoney(inv.gatewayFee)}</span></div>
+        <div class="border-t border-stone-300 dark:border-stone-600 pt-2.5 flex justify-between items-center text-base font-bold">
+          <span>الإجمالي النهائي (T)</span>
+          <span class="font-mono text-xl text-olive-800 dark:text-emerald-300">${formatMoney(inv.totalToPay)}</span>
+        </div>
+        <div class="text-[11px] text-stone-500 dark:text-stone-400 pt-1">
+          ${rail === 'CARD'
+            ? `المعادلة المستخدمة: <span class="font-mono" dir="ltr">T = (B + 0.30) / (1 - 0.029)</span> ليصل المبلغ الأساسي صافياً.`
+            : 'الدفع المحلي عبر بنكي/iBURAQ/PalPay يوفر كامل رسوم البوابات الدولية.'}
+        </div>
+      `;
+    }
+
+    function renderFaqs() {
+      const container = document.getElementById('faq-container');
+      container.innerHTML = FAQS.map((f, i) => `
+        <details class="group py-4" ${i === 0 ? 'open' : ''}>
+          <summary class="flex items-center justify-between gap-4 cursor-pointer font-bold text-sm sm:text-base list-none">
+            <span>${f.q}</span>
+            <svg class="w-5 h-5 text-olive-700 dark:text-emerald-300 shrink-0 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <p class="mt-2.5 text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">${f.a}</p>
+        </details>
+      `).join('');
+    }
+
+    /**
+     * =====================================================================
+     * 10. لوحة الإدارة والمقاصة (الأمانات مقابل الربح الحلال)
+     * =====================================================================
+     */
+    function renderAdminView() {
+      // فصل دقيق بين الأمانات (طلبات لم تُسلّم بعد) والربح الحلال المحقق (طلبات DELIVERED / SETTLED)
+      const escrowTrustTotal = state.orders
+        .filter(o => !['PENDING_PAYMENT', 'DELIVERED', 'SETTLED', 'CANCELLED'].includes(o.status))
+        .reduce((sum, o) => sum + o.totalPaid + (o.balanceUsed || 0), state.balance);
+
+      const earnedHalalFees = state.orders
+        .filter(o => ['DELIVERED', 'SETTLED'].includes(o.status))
+        .reduce((sum, o) => sum + o.wakalaFee, 0);
+
+      const pendingCount = state.orders.filter(o => !['DELIVERED', 'SETTLED', 'CANCELLED'].includes(o.status)).length;
+      const totalBatchVol = state.settlementBatches.reduce((s, b) => s + b.totalAmount, 0);
+      const totalBatchFees = state.settlementBatches.reduce((s, b) => s + b.actualFee, 0);
+      const effFeePct = totalBatchVol > 0 ? ((totalBatchFees / totalBatchVol) * 100).toFixed(2) : '0.00';
+
+      document.getElementById('admin-kpis').innerHTML = `
+        <div class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-5 shadow-sm">
+          <div class="text-xs font-semibold text-stone-500">أمانات الموكلين (طلبات جارية + أرصدة)</div>
+          <div class="font-mono font-bold text-2xl text-sky-700 dark:text-sky-300 mt-1">${formatMoney(escrowTrustTotal)}</div>
+          <div class="text-[11px] text-stone-400 mt-1">ليست ربحاً — معزولة محاسبياً</div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-stone-900 border border-emerald-200 dark:border-emerald-800/60 p-5 shadow-sm">
+          <div class="text-xs font-semibold text-stone-500">عمولات الوكالة الصافية المحققة</div>
+          <div class="font-mono font-bold text-2xl text-olive-700 dark:text-emerald-300 mt-1">${formatMoney(earnedHalalFees)}</div>
+          <div class="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1">للطلبات المكتملة (DELIVERED) فقط</div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-5 shadow-sm">
+          <div class="text-xs font-semibold text-stone-500">طلبات قيد التنفيذ</div>
+          <div class="font-mono font-bold text-2xl text-amber-600 dark:text-amber-400 mt-1">${pendingCount}</div>
+          <div class="text-[11px] text-stone-400 mt-1">من أصل ${state.orders.length} طلبات</div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-5 shadow-sm">
+          <div class="text-xs font-semibold text-stone-500">متوسط رسوم الدفعات المجمعة</div>
+          <div class="font-mono font-bold text-2xl text-violet-700 dark:text-violet-300 mt-1">${effFeePct}%</div>
+          <div class="text-[11px] text-stone-400 mt-1">مقابل 15-20% في فخ السيولة الكاش!</div>
+        </div>
+      `;
+
+      // مفاتيح قنوات الدفع
+      document.getElementById('admin-rails-container').innerHTML = Object.entries(state.paymentRails).map(([key, r]) => `
+        <div class="flex items-center justify-between gap-3 p-4 rounded-2xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-800/60">
+          <div class="min-w-0">
+            <div class="font-bold text-sm truncate">${r.title}</div>
+            <div class="text-[11px] text-stone-500 dark:text-stone-400">${r.subtitle}</div>
+          </div>
+          <button onclick="togglePaymentRail('${key}')" aria-pressed="${r.enabled}" class="relative w-12 h-7 rounded-full transition-colors shrink-0 ${r.enabled ? 'bg-olive-700' : 'bg-stone-300 dark:bg-stone-600'}">
+            <span class="absolute top-1 w-5 h-5 rounded-full bg-white shadow transition-all ${r.enabled ? 'start-1' : 'start-6'}"></span>
+          </button>
+        </div>
+      `).join('');
+
+      // جدول الطلبات
+      document.getElementById('admin-orders-tbody').innerHTML = state.orders.map(o => {
+        const st = getStatusLabel(o.status);
+        const surplusDisplay = o.actualGoodsCostUsd === null
+          ? '—'
+          : o.surplusAmount > 0
+            ? `<span class="text-emerald-700 dark:text-emerald-300 font-bold">+${formatMoney(o.surplusAmount)}</span>`
+            : o.surplusAmount < 0
+              ? `<span class="text-rose-600 font-bold">${formatMoney(o.surplusAmount)}</span>`
+              : '$0.00';
+        return `
+          <tr class="hover:bg-stone-50/70 dark:hover:bg-stone-800/40">
+            <td class="py-3.5 px-4 font-mono font-bold text-olive-800 dark:text-emerald-300 whitespace-nowrap">${o.id}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap"><div class="font-semibold text-xs">${escapeHtml(o.senderName)}</div><div class="text-[11px] text-stone-400">${getRegion(o.regionId).short}</div></td>
+            <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${st.cls}">${st.text}</span></td>
+            <td class="py-3.5 px-4 font-mono">${formatMoney(o.estGoodsCost)}</td>
+            <td class="py-3.5 px-4 font-mono">${o.actualGoodsCostUsd !== null ? formatMoney(o.actualGoodsCostUsd) : '—'}</td>
+            <td class="py-3.5 px-4 font-mono font-semibold text-olive-700 dark:text-emerald-300">${formatMoney(o.wakalaFee)}</td>
+            <td class="py-3.5 px-4 font-mono">${surplusDisplay}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <div class="flex items-center gap-1.5">
+                ${o.status === 'PENDING_PAYMENT' ? `<button onclick="confirmPayment('${o.id}')" class="px-2.5 py-1.5 rounded-lg bg-sky-100 text-sky-800 text-xs font-bold">تأكيد التحويل</button>` : ''}
+                ${o.status === 'PRICE_DELTA_APPROVAL' ? `<button onclick="handlePriceDeltaAction('${o.id}', '${o.riseFallback === 'CANCEL' ? 'cancel' : 'reduce'}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">انتهت المهلة</button>` : ''}
+                <button onclick="openInvoiceEntryModal('${o.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200 text-xs font-bold">فاتورة الشراء</button>
+                <button onclick="activeTrackOrderId='${o.id}'; switchView('track');" class="px-2.5 py-1.5 rounded-lg border border-stone-200 dark:border-stone-700 text-xs font-semibold hover:bg-stone-100 dark:hover:bg-stone-800">عرض</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // جدول التسويات المجمعة
+      document.getElementById('admin-batches-tbody').innerHTML = state.settlementBatches.map(b => {
+        const pct = b.totalAmount > 0 ? ((b.actualFee / b.totalAmount) * 100).toFixed(2) : '0.00';
+        const statusTxt = b.status === 'CONFIRMED_BY_SUPPLIER' ? 'مؤكدة من المورد' : 'مُرسلة';
+        const statusCls = b.status === 'CONFIRMED_BY_SUPPLIER' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200';
+        return `
+          <tr class="hover:bg-stone-50/70 dark:hover:bg-stone-800/40">
+            <td class="py-3.5 px-4 font-mono font-bold whitespace-nowrap">${b.id}</td>
+            <td class="py-3.5 px-4 font-semibold whitespace-nowrap">${escapeHtml(b.supplier)}</td>
+            <td class="py-3.5 px-4 font-mono text-xs whitespace-nowrap">${b.method}</td>
+            <td class="py-3.5 px-4 font-mono font-bold">${formatMoney(b.totalAmount)}</td>
+            <td class="py-3.5 px-4 font-mono whitespace-nowrap">${formatMoney(b.actualFee)} <span class="text-xs text-emerald-700 dark:text-emerald-300">(${pct}%)</span></td>
+            <td class="py-3.5 px-4 font-mono">${b.fxRate}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${statusCls}">${statusTxt}</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      // عناوين الأعمدة لعرض الجداول كبطاقات على الهاتف
+      document.querySelectorAll('#view-admin table').forEach(t => {
+        const heads = [...t.querySelectorAll('th')].map(th => th.textContent.trim());
+        t.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, i) => td.dataset.label = heads[i]));
+      });
+    }
+
+    function togglePaymentRail(key) {
+      const rail = state.paymentRails[key];
+      if (!rail) return;
+      rail.enabled = !rail.enabled;
+      saveState();
+      renderAdminView();
+      showToast(`${rail.enabled ? 'تم تفعيل' : 'تم تعطيل'} قناة: ${rail.title}`, rail.enabled ? 'success' : 'warning');
+    }
+
+    function openInvoiceEntryModal(orderId) {
+      const o = state.orders.find(x => x.id === orderId);
+      if (!o) return;
+      if (o.actualGoodsCostUsd !== null || ['PENDING_PAYMENT', 'CANCELLED'].includes(o.status)) {
+        showToast('لا يمكن إدخال فاتورة: الطلب غير مدفوع أو ملغى أو فاتورته مسجلة.', 'warning');
+        return;
+      }
+      const body = document.getElementById('invoice-entry-body');
+      body.innerHTML = `
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-lg">إدخال فاتورة الشراء الفعلية (${o.id})</h3>
+          <button onclick="closeModal('invoice-entry-modal')" class="p-2 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <p class="text-xs text-stone-500">التقديري المدفوع من العميل: <strong class="font-mono">$${o.estGoodsCost.toFixed(2)}</strong>. سيحسب النظام الفائض أو فرق السعر آلياً.</p>
+        <form onsubmit="submitActualInvoice(event, '${o.id}')" class="space-y-3 text-sm">
+          <div>
+            <label class="block text-xs font-semibold mb-1">التكلفة الفعلية من المورد ($)</label>
+            <input id="inv-actual-usd" required type="number" step="0.01" min="1" value="${(o.actualGoodsCostUsd ?? Math.max(1, o.estGoodsCost - 3.5)).toFixed(2)}" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">سعر الصرف الفعلي للبنك وقت الشراء</label>
+            <input id="inv-fx-rate" required type="number" step="0.01" min="1" value="${o.fxRateUsed ?? 3.33}" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">الحالة بعد الفاتورة</label>
+            <select id="inv-next-status" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200 dark:border-stone-700">
+              <option value="DELIVERED">تم التسليم (DELIVERED)</option>
+              <option value="PURCHASED">تم الشراء (PURCHASED)</option>
+              <option value="OUT_FOR_DELIVERY">مع المندوب (OUT_FOR_DELIVERY)</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-2xl bg-olive-700 hover:bg-olive-800 text-white font-bold">
+            حفظ الفاتورة وحساب الفائض تلقائياً
+          </button>
+        </form>
+      `;
+      document.getElementById('invoice-entry-modal').classList.remove('hidden');
+    }
+
+    function submitActualInvoice(event, orderId) {
+      event.preventDefault();
+      const o = state.orders.find(x => x.id === orderId);
+      if (!o) return;
+      const actual = Number(document.getElementById('inv-actual-usd').value);
+      const fx = Number(document.getElementById('inv-fx-rate').value);
+      const nextStatus = document.getElementById('inv-next-status').value;
+
+      o.actualGoodsCostUsd = round2(actual);
+      o.fxRateUsed = fx;
+      const delta = round2(o.estGoodsCost - actual);
+      o.surplusAmount = delta;
+      o.surplusResolution = 'NONE';
+      o.status = nextStatus;
+      let note = 'طابق السعر الفعلي التكلفة التقديرية.';
+      if (delta > 0) {
+        applySurplus(o, delta);
+        note = `السعر أقل بـ $${delta.toFixed(2)}. ${surplusText(o)}`;
+      } else if (delta < 0) {
+        const up = round2(-delta);
+        if (up <= AUTO_COVER_LIMIT && state.balance >= up) {
+          state.balance = round2(state.balance - up);
+          o.balanceUsed = round2((o.balanceUsed || 0) + up);
+          note = `ارتفع السعر بـ $${up.toFixed(2)} وغُطي تلقائياً من الرصيد.`;
+        } else {
+          o.status = 'PRICE_DELTA_APPROVAL';
+          note = `ارتفع السعر بـ $${up.toFixed(2)}. بانتظار رد المرسل خلال ${REPLY_HOURS} ساعة.`;
+        }
+      }
+      o.supplierNote = note;
+
+      saveState();
+      closeModal('invoice-entry-modal');
+      renderAdminView();
+      showToast(`تم تحديث الطلب ${o.id} (فرق السعر: $${delta.toFixed(2)})`, delta < 0 ? 'warning' : 'success');
+    }
+
+    function openNewBatchModal() {
+      document.getElementById('new-batch-modal').classList.remove('hidden');
+    }
+
+    function submitNewBatch(event) {
+      event.preventDefault();
+      const newBatch = {
+        id: `BCH-${104 + state.settlementBatches.length}`,
+        supplier: document.getElementById('batch-supplier').value.trim(),
+        method: document.getElementById('batch-method').value,
+        totalAmount: Number(document.getElementById('batch-amount').value),
+        actualFee: Number(document.getElementById('batch-fee').value),
+        fxRate: Number(document.getElementById('batch-fx').value),
+        date: new Date().toISOString().slice(0, 10),
+        status: 'SENT',
+      };
+      state.settlementBatches.unshift(newBatch);
+      saveState();
+      closeModal('new-batch-modal');
+      renderAdminView();
+      showToast(`تم توثيق دفعة التسوية ${newBatch.id} بنجاح`, 'success');
+    }
+
+    /**
+     * =====================================================================
+     * 11. التهيئة الأولية عند تحميل الصفحة
+     * =====================================================================
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      document.getElementById('currency-label').textContent = state.currency === 'USD' ? 'USD $' : 'ILS ₪';
+      document.getElementById('fx-notice-bar').classList.toggle('hidden', state.currency === 'USD');
+
+      renderRegionControls();
+      renderCategoryPills();
+      renderProducts();
+      renderCart();
+      renderFaqs();
+      updateCalculator();
+      switchView('shop');
+
+      // إغلاق النوافذ المنبثقة بزر Escape
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          ['cart-drawer', 'product-modal', 'checkout-modal', 'order-success-modal', 'custom-request-modal', 'invoice-entry-modal', 'new-batch-modal']
+            .forEach(closeModal);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
